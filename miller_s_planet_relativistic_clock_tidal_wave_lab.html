@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MILLER'S PLANET // RELATIVISTIC CLOCK &amp; TIDAL WAVE LAB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #04070d;
+      --bg-panel: rgba(10, 16, 29, 0.88);
+      --bg-elev: rgba(15, 23, 42, 0.78);
+      --border: #1b2a44;
+      --border-amber: rgba(245, 166, 35, 0.45);
+      --border-cyan: rgba(56, 189, 248, 0.45);
+      --border-crimson: rgba(244, 63, 94, 0.55);
+      --amber: #f5a623;
+      --amber-soft: rgba(245, 166, 35, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --crimson: #f43f5e;
+      --crimson-soft: rgba(244, 63, 94, 0.15);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --text-main: #f1f5f9;
+      --text-dim: #94a3b8;
+      --text-muted: #64748b;
+      --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --font-ui: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 1840px;
+      margin: 0 auto;
+      padding: 10px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* TOP HEADER BAR */
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 15px;
+      border-bottom: 1px solid var(--border-amber);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: radial-gradient(circle at 50% 50%, #000 32%, rgba(245, 166, 35, 0.85) 54%, rgba(56, 189, 248, 0.2) 78%);
+      border: 1px solid rgba(245, 166, 35, 0.65);
+      box-shadow: 0 0 18px rgba(245, 166, 35, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-head);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .brand-title span { color: var(--amber); }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+    .brand-sub b { color: var(--cyan); font-weight: 600; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .hud-btn {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hud-btn:hover { color: var(--text-main); border-color: var(--cyan); }
+    .hud-btn.active {
+      background: var(--amber-soft);
+      border-color: var(--border-amber);
+      color: var(--amber);
+      box-shadow: 0 0 14px rgba(245, 166, 35, 0.2);
+    }
+    .hud-btn.active-cyan {
+      background: var(--cyan-soft);
+      border-color: var(--border-cyan);
+      color: var(--cyan);
+    }
+
+    /* PRESET RIBBON */
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+    }
+    .preset-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-right: 4px;
+    }
+    .preset-btn {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .preset-btn:hover { color: var(--text-main); border-color: var(--border-amber); }
+    .preset-btn.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+      box-shadow: 0 0 12px rgba(245, 166, 35, 0.2);
+    }
+    .preset-btn.danger:hover, .preset-btn.danger.active {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: #fda4af;
+    }
+
+    /* DUAL RELATIVISTIC CLOCK HERO */
+    .clocks-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px minmax(0, 1fr);
+      gap: 11px;
+      align-items: stretch;
+    }
+
+    .clock-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .clock-card.miller {
+      border-top: 2px solid var(--cyan);
+      background: linear-gradient(155deg, rgba(14, 30, 52, 0.9), rgba(8, 13, 24, 0.92));
+    }
+    .clock-card.earth {
+      border-top: 2px solid var(--amber);
+      background: linear-gradient(205deg, rgba(38, 25, 12, 0.85), rgba(8, 13, 24, 0.92));
+    }
+
+    .clock-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .clock-title {
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .clock-card.miller .clock-title { color: var(--cyan); }
+    .clock-card.earth .clock-title { color: var(--amber); }
+
+    .clock-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .tick-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      background: rgba(4, 7, 13, 0.72);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 999px;
+      transition: all 0.12s ease;
+    }
+    .tick-indicator.pulse {
+      border-color: var(--amber);
+      color: var(--amber);
+      box-shadow: 0 0 12px rgba(245, 166, 35, 0.45);
+    }
+    .tick-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background 0.1s ease, transform 0.1s ease;
+    }
+    .tick-indicator.pulse .tick-dot {
+      background: var(--amber);
+      transform: scale(1.35);
+      box-shadow: 0 0 10px var(--amber);
+    }
+
+    .clock-body {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .analog-wrap {
+      width: 116px;
+      height: 116px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .analog-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .digital-stack {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .digital-main {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .clock-card.earth .digital-main { color: #fde68a; }
+
+    .digital-date {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    .clock-card.earth .digital-date { color: var(--amber); }
+
+    .clock-meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .mini-stat {
+      background: rgba(4, 7, 13, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 8px;
+    }
+    .mini-stat .l {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .mini-stat .v {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 1px;
+    }
+
+    /* CENTER RELATIVISTIC RATIO BRIDGE */
+    .ratio-bridge {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      background: radial-gradient(circle at 50% 35%, rgba(245, 166, 35, 0.13), rgba(10, 16, 29, 0.92) 72%);
+      border: 1px solid var(--border-amber);
+    }
+
+    .ratio-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .ratio-headline {
+      font-family: var(--font-head);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .ratio-headline strong {
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 1.26rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .ratio-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .ratio-pill {
+      background: rgba(4, 7, 13, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 6px;
+    }
+    .ratio-pill .l {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .ratio-pill .v {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-top: 1px;
+    }
+
+    .transport-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+    }
+    .t-btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .t-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .t-btn.primary {
+      background: var(--amber-soft);
+      border-color: var(--border-amber);
+      color: var(--amber);
+    }
+
+    .speed-bar {
+      width: 100%;
+      display: flex;
+      background: rgba(4, 7, 13, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .spd-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      padding: 5px 3px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .spd-btn.active {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+
+    /* MAIN 3-COLUMN LAB WORKSPACE */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 11px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .card {
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-family: var(--font-head);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .card-title .tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* SLIDERS */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+    .slider-head b {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-weight: 600;
+      text-align: right;
+    }
+    .slider-hint {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 2px solid #04070d;
+      box-shadow: 0 0 10px rgba(245, 166, 35, 0.8);
+      cursor: pointer;
+    }
+    input[type="range"].cyan::-webkit-slider-thumb {
+      background: var(--cyan);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+    }
+
+    /* STATUS BANNER (ROCHE / ISCO ALERT) */
+    .status-banner {
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      line-height: 1.45;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: var(--emerald-soft);
+      color: #a7f3d0;
+    }
+    .status-banner.warn {
+      border-color: var(--border-amber);
+      background: var(--amber-soft);
+      color: #fde68a;
+    }
+    .status-banner.danger {
+      border-color: var(--border-crimson);
+      background: var(--crimson-soft);
+      color: #fecdd3;
+      animation: dangerPulse 1.6s infinite;
+    }
+    @keyframes dangerPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(244, 63, 94, 0); }
+      50% { box-shadow: 0 0 18px rgba(244, 63, 94, 0.35); }
+    }
+
+    /* FORMULA & KERR METRIC CARD */
+    .math-box {
+      background: rgba(4, 7, 13, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
+    .math-eq {
+      color: var(--amber);
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 5px;
+    }
+    .math-kv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 8px;
+    }
+    .math-kv b { color: var(--text-main); }
+
+    /* CANVAS VIEWPORTS */
+    .viz-panel {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .viz-head {
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(4, 7, 13, 0.65);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .viz-head h2 {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .viz-head .sub {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: var(--cyan);
+    }
+
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background: #03060c;
+    }
+    .canvas-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .viz-footer {
+      padding: 9px 12px;
+      border-top: 1px solid var(--border);
+      background: rgba(4, 7, 13, 0.72);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .vf-cell .l {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .vf-cell .v {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+    .vf-cell.amber .v { color: var(--amber); }
+    .vf-cell.cyan .v { color: var(--cyan); }
+    .vf-cell.crimson .v { color: var(--crimson); }
+
+    /* SPARKLINE INSIDE ORBIT PANEL */
+    .curve-box {
+      padding: 8px 12px 10px;
+      border-top: 1px solid var(--border);
+      background: rgba(4, 7, 13, 0.55);
+    }
+    .curve-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      margin-bottom: 5px;
+    }
+    #dilationCurve {
+      width: 100%;
+      height: 82px;
+      display: block;
+    }
+
+    /* MISSION AGE TRACKER */
+    .age-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      padding: 9px 12px;
+      border-top: 1px solid var(--border);
+      background: rgba(4, 7, 13, 0.55);
+    }
+    .age-card {
+      background: rgba(10, 16, 29, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+    .age-card .name {
+      font-family: var(--font-head);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .age-card .age-val {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+    .age-card .age-note {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1320px) {
+      .lab-grid {
+        grid-template-columns: 330px minmax(0, 1fr);
+      }
+      .wave-panel-wrap {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 1020px) {
+      .clocks-hero {
+        grid-template-columns: 1fr;
+      }
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+      .clock-body {
+        gap: 12px;
+      }
+      .analog-wrap {
+        width: 96px;
+        height: 96px;
+      }
+    }
+    @media (max-width: 600px) {
+      .viz-footer, .age-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .canvas-box {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+
+  <div class="app">
+    <!-- TOP HEADER BAR -->
+    <header class="panel header-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">ENDURANCE <span>//</span> MODULE 02: MILLER'S PLANET CLOCK</div>
+          <div class="brand-sub">
+            KERR METRIC EQUATORIAL ORBIT • <b>a/M ≈ 0.999999999999987</b> • <b>dτ/dt = √(r² − 3r + 2a√r) / (r^(3/2) + a)</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="hud-btn active-cyan" id="btnMovieStay" title="Fast-forward the iconic 3 hr 17 min surface mission (23 yr 4 mo 8 d on Earth)">
+          SIMULATE 3h 17m MISSION
+        </button>
+        <button class="hud-btn" id="btnAudio">1.25s TICK AUDIO: OFF</button>
+      </div>
+    </header>
+
+    <!-- MISSION PRESETS -->
+    <nav class="panel preset-strip" aria-label="Relativistic Orbit Presets">
+      <span class="preset-lbl">Presets:</span>
+      <button class="preset-btn active" data-preset="miller">1. Miller's Planet (1 hr = 7 yr)</button>
+      <button class="preset-btn" data-preset="endurance">2. Endurance Parking Orbit (r = 10M)</button>
+      <button class="preset-btn" data-preset="thorne">3. Thorne Astrophysical Limit (a* = 0.998)</button>
+      <button class="preset-btn" data-preset="schwarzschild">4. Non-Spinning Black Hole (a* = 0)</button>
+      <button class="preset-btn danger" data-preset="roche">5. Roche Tidal Disruption (M = 3.5×10⁷ M☉)</button>
+    </nav>
+
+    <!-- HERO: SIDE-BY-SIDE MILLER VS. EARTH RELATIVISTIC CLOCKS -->
+    <section class="clocks-hero">
+      <!-- MILLER'S PLANET PROPER TIME CLOCK -->
+      <article class="panel clock-card miller">
+        <div class="clock-head">
+          <div>
+            <div class="clock-title">Miller's Planet // Proper Time (τ)</div>
+            <div class="clock-subtitle" id="millerLocSub">r = 1.000038 M (ISCO) • 1.30 G Surface</div>
+          </div>
+          <div class="tick-indicator" id="tickBadge">
+            <span class="tick-dot"></span>
+            <span id="tickLabel">1.25s TICK</span>
+          </div>
+        </div>
+
+        <div class="clock-body">
+          <div class="analog-wrap">
+            <canvas class="analog-canvas" id="millerAnalog"></canvas>
+          </div>
+          <div class="digital-stack">
+            <div class="digital-main" id="millerDigital">00:00:00.00</div>
+            <div class="digital-date" id="millerElapsed">ELAPSED: 0 d 00 h 00 m 00 s</div>
+            <div class="clock-meta-row">
+              <div class="mini-stat">
+                <div class="l">Local Orbital Speed</div>
+                <div class="v" id="millerVel">0.500 c</div>
+              </div>
+              <div class="mini-stat">
+                <div class="l">1 Tick (1.25s) = Earth</div>
+                <div class="v" id="tickEarthEq">21.31 hrs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CENTER RELATIVISTIC DILATION BRIDGE & TRANSPORT -->
+      <article class="panel ratio-bridge">
+        <div class="ratio-eyebrow">Kerr Gravitational + Kinematic Dilation</div>
+        <div class="ratio-headline">
+          1 Hour on Miller's Planet =
+          <strong id="ratioBig">7.000 Earth Years</strong>
+        </div>
+
+        <div class="ratio-grid">
+          <div class="ratio-pill">
+            <div class="l">dt / dτ (Factor)</div>
+            <div class="v" id="gammaVal">61,364×</div>
+          </div>
+          <div class="ratio-pill">
+            <div class="l">dτ / dt (Rate)</div>
+            <div class="v" id="rateVal">1.630e-5</div>
+          </div>
+        </div>
+
+        <div class="transport-row">
+          <button class="t-btn primary" id="btnPlay">PAUSE</button>
+          <button class="t-btn" id="btnReset">RESET</button>
+          <button class="t-btn" id="btnAddHour">+1 HR MILLER</button>
+        </div>
+
+        <div class="speed-bar" role="group" aria-label="Simulation Time Scale">
+          <button class="spd-btn active" data-spd="1">1× Real</button>
+          <button class="spd-btn" data-spd="60">60× (1m/s)</button>
+          <button class="spd-btn" data-spd="600">600×</button>
+          <button class="spd-btn" data-spd="3600">1 hr/s</button>
+        </div>
+      </article>
+
+      <!-- EARTH / ENDURANCE COORDINATE TIME CLOCK -->
+      <article class="panel clock-card earth">
+        <div class="clock-head">
+          <div>
+            <div class="clock-title">Earth &amp; Endurance // Coordinate Time (t)</div>
+            <div class="clock-subtitle">Asymptotic Far Observer (r → ∞)</div>
+          </div>
+          <div class="tick-indicator" id="earthBadge">
+            <span class="tick-dot" style="background:var(--amber)"></span>
+            <span id="earthRateBadge">7.00 YR / HR</span>
+          </div>
+        </div>
+
+        <div class="clock-body">
+          <div class="analog-wrap">
+            <canvas class="analog-canvas" id="earthAnalog"></canvas>
+          </div>
+          <div class="digital-stack">
+            <div class="digital-main" id="earthDigital">00y 000d 00:00</div>
+            <div class="digital-date" id="earthCalendar">EARTH DATE: 2067-01-01 (T+0.00 YR)</div>
+            <div class="clock-meta-row">
+              <div class="mini-stat">
+                <div class="l">Romilly Wait Time</div>
+                <div class="v" id="romillyWait">0.00 yrs</div>
+              </div>
+              <div class="mini-stat">
+                <div class="l">Earth Days / Miller Sec</div>
+                <div class="v" id="daysPerSec">0.710 days</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- MAIN 3-COLUMN LAB WORKSPACE -->
+    <main class="lab-grid">
+      <!-- LEFT COLUMN: CONTROLS & KERR METRIC TELEMETRY -->
+      <aside class="col-stack">
+        <section class="panel card">
+          <div class="card-title">
+            <span>Spacetime &amp; Orbit Controls</span>
+            <span class="tag">HIGH-PRECISION LOG SCALE</span>
+          </div>
+
+          <!-- LOGARITHMIC DISTANCE TO EVENT HORIZON / ISCO SLIDER -->
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>Distance Above ISCO (r − r_ISCO)</span>
+              <b id="valDist">0.00000 M (At ISCO)</b>
+            </div>
+            <input type="range" id="slDist" min="0" max="100" step="0.1" value="0" />
+            <div class="slider-hint">
+              <span>ISCO Edge (Max Dilation)</span>
+              <span>r = 30 M (Safe Orbit)</span>
+            </div>
+          </div>
+
+          <!-- LOGARITHMIC KERR SPIN SLIDER -->
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>Kerr Spin Parameter (a* = a/M)</span>
+              <b id="valSpin">1 − 1.33×10⁻¹⁴</b>
+            </div>
+            <input type="range" id="slSpin" min="0" max="14.5" step="0.02" value="13.875" />
+            <div class="slider-hint">
+              <span>a*=0 (Schwarzschild)</span>
+              <span>0.998 (Thorne)</span>
+              <span>1−10⁻¹⁴ (Miller)</span>
+            </div>
+          </div>
+
+          <!-- GARGANTUA MASS SLIDER -->
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>Gargantua Mass (M)</span>
+              <b id="valMass">1.00 × 10⁸ M☉</b>
+            </div>
+            <input type="range" id="slMass" class="cyan" min="7.0" max="9.2" step="0.01" value="8.0" />
+            <div class="slider-hint">
+              <span>10⁷ M☉ (Extreme Tides)</span>
+              <span>10⁸ M☉</span>
+              <span>1.6×10⁹ M☉</span>
+            </div>
+          </div>
+
+          <!-- PLANET SURFACE GRAVITY & WAVE LIBRATION -->
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>Planet Gravity (g_p)</span>
+              <b id="valGrav">1.30 g (12.75 m/s²)</b>
+            </div>
+            <input type="range" id="slGrav" class="cyan" min="0.80" max="2.20" step="0.05" value="1.30" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>Tidal Rocking Resonance</span>
+              <b id="valRock">100% (Solitary Slosh)</b>
+            </div>
+            <input type="range" id="slRock" class="cyan" min="20" max="150" step="1" value="100" />
+          </div>
+
+          <!-- LIVE STATUS / ROCHE WARNING -->
+          <div class="status-banner warn" id="statusBanner">
+            STABLE NEAR-HORIZON ISCO: Extreme spin shrinks r_ISCO to 1.000038 M. Tidal stress is 86% of planetary Roche limit.
+          </div>
+        </section>
+
+        <!-- EXACT KERR METRIC READOUT -->
+        <section class="panel card">
+          <div class="card-title">
+            <span>Kerr Metric Exact Telemetry</span>
+            <span class="tag">ZERO-CANCELLATION FLOAT64</span>
+          </div>
+          <div class="math-box">
+            <div class="math-eq">
+              dτ/dt = √[s²(3 + 4s + s²) − 2ε(1+s)] / [(1+s)³ + a*]<br/>
+              s = (r/M − 1) / (√(r/M) + 1), &nbsp; ε = 1 − a*
+            </div>
+            <div class="math-kv">
+              <span>Event Horizon r₊:</span><b id="mRPlus">1.00000016 M</b>
+              <span>Prograde ISCO:</span><b id="mIsco">1.00003764 M</b>
+              <span>Orbit Radius r:</span><b id="mOrbitR">1.00003764 M</b>
+              <span>Horizon Gap r−r₊:</span><b id="mGap">3.75×10⁻⁵ M</b>
+              <span>Grav. Radius r_g:</span><b id="mRg">0.987 AU</b>
+              <span>Orbit Period (τ):</span><b id="mPeriod">1.03 min</b>
+              <span>Coord Period (t):</span><b id="mCoordPeriod">44.0 days</b>
+              <span>Redshift Factor z:</span><b id="mRedshift">61,363</b>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- CENTER COLUMN: KERR ORBIT & TIME DILATION CURVE -->
+      <section class="panel viz-panel">
+        <div class="viz-head">
+          <h2>Gargantua Kerr Gravity Well &amp; Orbit</h2>
+          <span class="sub" id="orbitHeadSub">LOG-RADIAL ZOOM NEAR r₊</span>
+        </div>
+
+        <div class="canvas-box" id="orbitBox">
+          <canvas id="orbitCanvas"></canvas>
+        </div>
+
+        <div class="curve-box">
+          <div class="curve-head">
+            <span>Time Dilation Profile: log₁₀(dt/dτ) vs. Horizon Gap (r − r_ISCO)</span>
+            <span style="color:var(--amber)" id="curveMarkerLbl">Current: 61,364×</span>
+          </div>
+          <canvas id="dilationCurve"></canvas>
+        </div>
+
+        <!-- COOPER / MURPH / ROMILLY AGING TRACKER -->
+        <div class="age-grid">
+          <div class="age-card">
+            <div class="name">Cooper (Miller)</div>
+            <div class="age-val" id="ageCooper">35.00 yrs</div>
+            <div class="age-note">Biological age on surface</div>
+          </div>
+          <div class="age-card">
+            <div class="name">Murph (Earth)</div>
+            <div class="age-val" id="ageMurph">10.00 yrs</div>
+            <div class="age-note" id="murphNote">Waiting back on Earth</div>
+          </div>
+          <div class="age-card">
+            <div class="name">Romilly (Endurance)</div>
+            <div class="age-val" id="ageRomilly">42.00 yrs</div>
+            <div class="age-note" id="romillyNote">Studying Gargantua in orbit</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: 4,000-FT TIDAL WAVE CALCULATOR & VISUALIZER -->
+      <section class="panel viz-panel wave-panel-wrap">
+        <div class="viz-head">
+          <h2>Tidal Wave Height Calculator &amp; Horizon View</h2>
+          <span class="sub" id="waveHeadSub">4,000 FT // 1,219 M MONSTER WAVE</span>
+        </div>
+
+        <div class="canvas-box" id="waveBox">
+          <canvas id="waveCanvas"></canvas>
+        </div>
+
+        <div class="viz-footer">
+          <div class="vf-cell amber">
+            <div class="l">Peak Wave Height</div>
+            <div class="v" id="wfHeightFt">4,000 ft</div>
+          </div>
+          <div class="vf-cell cyan">
+            <div class="l">Metric Altitude</div>
+            <div class="v" id="wfHeightM">1,219 m</div>
+          </div>
+          <div class="vf-cell">
+            <div class="l">Wave Interval (τ)</div>
+            <div class="v" id="wfPeriod">~1.25 hrs</div>
+          </div>
+          <div class="vf-cell">
+            <div class="l">Tidal Gradient 2GM/r³</div>
+            <div class="v" id="wfGrad">8.24×10⁻⁶ s⁻²</div>
+          </div>
+          <div class="vf-cell">
+            <div class="l">Tidal Pull (Across R_p)</div>
+            <div class="v" id="wfAccel">6.96 g</div>
+          </div>
+          <div class="vf-cell" id="wfRocheCell">
+            <div class="l">Roche Limit Stress</div>
+            <div class="v" id="wfRoche">86% (Extreme)</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // 1. EXACT PHYSICAL CONSTANTS & KERR METRIC MATHEMATICS
+      // =========================================================================
+      const C = 299792458.0;              // Speed of light (m/s)
+      const G_MSUN = 1.3271244e20;        // Standard gravitational parameter of Sun (m^3/s^2)
+      const AU_M = 1.495978707e11;        // Astronomical Unit (m)
+      const G_EARTH = 9.80665;            // Standard Earth gravity (m/s^2)
+      const SEC_PER_YEAR = 365.25 * 86400; // Julian year (31,557,600 s)
+      const FT_PER_M = 3.280839895;
+
+      // Canonical Miller's Planet calibration (Kip Thorne, The Science of Interstellar)
+      // At eps = 1.3327e-14 (a* = 0.9999999999999867), r = r_ISCO -> 1 hr = 7.000 Earth years!
+      const CANONICAL_EPS = 1.3327e-14;
+      const CANONICAL_MASS_LOG = 8.0;     // 10^8 solar masses
+      const CANONICAL_ISCO = 1.0000376356;
+
+      /**
+       * Cancellation-free Prograde Kerr ISCO (Bardeen-Press-Teukolsky 1972).
+       * Parameterized by eps = 1 - a* so double precision holds all the way to eps = 1e-15.
+       */
+      function computeKerrISCO(eps) {
+        const e = Math.max(1e-15, Math.min(1.0, eps));
+        const a = 1.0 - e;
+        const oneMinusA2 = e * (2.0 - e);
+        const dZ1 = Math.cbrt(oneMinusA2) * (Math.cbrt(2.0 - e) + Math.cbrt(e));
+        const Z1 = 1.0 + dZ1;
+        const Z2 = Math.sqrt(3.0 * a * a + Z1 * Z1);
+        const num = 2.0 * dZ1 * (2.0 + dZ1 + Z2) - 3.0 * e * (2.0 - e);
+        const den = (2.0 + Z2) + Math.sqrt(Math.max(0.0, (2.0 - dZ1) * (4.0 + dZ1 + 2.0 * Z2)));
+        const deltaIsco = num / Math.max(den, 1e-15);
+        return 1.0 + Math.max(0.0, deltaIsco);
+      }
+
+      /**
+       * Exact Kerr equatorial prograde circular orbit time dilation dtau/dt.
+       * Uses s = delta / (sqrt(1 + delta) + 1) to eliminate catastrophic cancellation near r -> 1M.
+       */
+      function computeKerrDilation(rM, eps) {
+        const e = Math.max(1e-15, Math.min(1.0, eps));
+        const a = 1.0 - e;
+        const delta = Math.max(1e-15, rM - 1.0);
+        const sqrtR = Math.sqrt(1.0 + delta);
+        const s = delta / (sqrtR + 1.0);
+        // Exact algebraic identity: r^2 - 3r + 2a*sqrt(r) = s^2(3 + 4s + s^2) - 2*eps*(1 + s)
+        const numerSq = s * s * (3.0 + 4.0 * s + s * s) - 2.0 * e * (1.0 + s);
+        const denom = Math.pow(1.0 + s, 3) + a;
+        if (numerSq <= 0) return 1e-9;
+        return Math.sqrt(numerSq) / denom;
+      }
+
+      /**
+       * Maps slider position [0..100] logarithmically to radial offset above ISCO:
+       *   0   -> 0 (exact ISCO)
+       *   100 -> 29 M above ISCO (~30 M safe orbit)
+       */
+      function sliderToDeltaR(val) {
+        if (val <= 0.05) return 0.0;
+        // Log sweep from 1e-6 M up to 29 M
+        const minLog = -6.0;
+        const maxLog = Math.log10(29.0);
+        const t = val / 100.0;
+        return Math.pow(10, minLog + t * (maxLog - minLog));
+      }
+
+      function deltaRToSlider(dR) {
+        if (dR <= 1e-6) return 0;
+        const minLog = -6.0;
+        const maxLog = Math.log10(29.0);
+        return Math.max(0, Math.min(100, ((Math.log10(dR) - minLog) / (maxLog - minLog)) * 100));
+      }
+
+      /**
+       * Maps spin slider [0..14.5] to eps = 1 - a*:
+       *   0      -> eps = 1.0 (a* = 0, Schwarzschild)
+       *   2.699  -> eps = 0.002 (a* = 0.998, Thorne astrophysical limit)
+       *   13.875 -> eps = 1.3327e-14 (Miller's Planet canonical spin)
+       */
+      function spinSliderToEps(val) {
+        return Math.pow(10, -val);
+      }
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        spinSlider: 13.87526,   // -log10(1.3327e-14)
+        distSlider: 0.0,        // At ISCO
+        massLog: 8.0,           // 10^8 solar masses
+        planetG: 1.30,          // 1.30 g surface gravity
+        rockingPct: 100,        // 100% tidal rocking resonance
+
+        // Live Clock State
+        millerSec: 0.0,         // Proper elapsed seconds on Miller's Planet
+        earthSec: 0.0,          // Coordinate elapsed seconds on Earth
+        playing: true,
+        timeScale: 1.0,         // Real-time multiplier
+        missionTargetSec: null, // For "Simulate 3h 17m Mission" burst
+
+        // Visual animation phase
+        animTime: 0.0,
+        orbitPhase: 0.0,
+        endurancePhase: 1.2,
+        lastTickIdx: -1,
+        tickFlash: 0.0,
+        lastMs: performance.now(),
+
+        // Cached derived physics
+        phys: {}
+      };
+
+      const PRESETS = {
+        miller:        { spinSlider: 13.87526, distSlider: 0.0,  massLog: 8.0,  planetG: 1.30, rockingPct: 100 },
+        endurance:     { spinSlider: 13.87526, distSlider: 92.8, massLog: 8.0,  planetG: 1.30, rockingPct: 100 },
+        thorne:        { spinSlider: 2.69897,  distSlider: 0.0,  massLog: 8.0,  planetG: 1.30, rockingPct: 100 },
+        schwarzschild: { spinSlider: 0.0,      distSlider: 0.0,  massLog: 8.0,  planetG: 1.30, rockingPct: 100 },
+        roche:         { spinSlider: 13.87526, distSlider: 0.0,  massLog: 7.54, planetG: 1.30, rockingPct: 135 }
+      };
+
+      function updatePhysics() {
+        const eps = spinSliderToEps(state.spinSlider);
+        const aStar = 1.0 - eps;
+        const rPlus = 1.0 + Math.sqrt(Math.max(0.0, eps * (2.0 - eps)));
+        const rIsco = computeKerrISCO(eps);
+        const deltaAboveIsco = sliderToDeltaR(state.distSlider);
+        const rM = rIsco + deltaAboveIsco;
+
+        const dTauDt = computeKerrDilation(rM, eps);
+        const gamma = 1.0 / dTauDt; // dt / dtau
+        const earthYearsPerMillerHour = (gamma * 3600.0) / SEC_PER_YEAR;
+        const earthDaysPerMillerSec = gamma / 86400.0;
+        const earthHrsPerTick = (gamma * 1.25) / 3600.0;
+
+        // Black hole physical dimensions
+        const massSolar = Math.pow(10, state.massLog);
+        const GM = G_MSUN * massSolar;
+        const rg = GM / (C * C);
+        const rMeters = rM * rg;
+
+        // Coordinate & Proper orbital periods: T_coord = 2*pi*(r^(3/2) + a) * (GM/c^3)
+        const omegaGeom = 1.0 / (Math.pow(rM, 1.5) + aStar);
+        const tCoordSec = (2.0 * Math.PI / omegaGeom) * (rg / C);
+        const tProperSec = tCoordSec * dTauDt;
+
+        // Local orbital speed relative to locally non-rotating frame (LNRF): approaches 0.5c at extreme Kerr ISCO
+        const vLocalC = Math.min(0.99, Math.sqrt(1.0 / Math.max(rM, 1.0)) * (rM < 2.0 ? 0.5 + 0.25 * (rM - 1.0) : 1.0));
+
+        // Tidal Gravity & 4,000-ft Wave Height Model (Kip Thorne Ch. 17 scaling)
+        const tidalGrad = (2.0 * GM) / Math.pow(rMeters, 3); // s^-2
+        const Rp = 8.28e6; // Super-Earth radius (~1.3 R_earth)
+        const tidalAccelMs2 = tidalGrad * Rp;
+        const tidalAccelG = tidalAccelMs2 / G_EARTH;
+
+        // Dimensionless tidal stress normalized to canonical Miller's Planet = 1.0
+        const massRatio = 1e8 / massSolar;
+        const rRatio = CANONICAL_ISCO / rM;
+        const gRatio = 1.30 / state.planetG;
+        const tidalStress = (massRatio * massRatio) * (rRatio * rRatio * rRatio) * gRatio;
+
+        // Roche limit stress percentage (86% at canonical Miller's Planet: rocky mantle survives, ocean forms 4,000 ft walls)
+        const rochePct = 86.0 * tidalStress;
+        const isDisrupted = rochePct >= 100.0;
+
+        // Wave height calibrated to exactly 4,000 ft (1,219.2 m) at canonical Miller's Planet + 100% rocking resonance
+        const waveHeightFt = Math.min(25000, 4000.0 * tidalStress * (state.rockingPct / 100.0));
+        const waveHeightM = waveHeightFt / FT_PER_M;
+
+        // Wave period scales loosely with planetary rocking frequency (~1.25 hrs canonical)
+        const wavePeriodHr = 1.25 / Math.sqrt(Math.max(0.05, tidalStress));
+
+        state.phys = {
+          eps, aStar, rPlus, rIsco, deltaAboveIsco, rM,
+          dTauDt, gamma, earthYearsPerMillerHour, earthDaysPerMillerSec, earthHrsPerTick,
+          massSolar, rg, rMeters, tCoordSec, tProperSec, vLocalC,
+          tidalGrad, tidalAccelG, tidalStress, rochePct, isDisrupted,
+          waveHeightFt, waveHeightM, wavePeriodHr
+        };
+
+        renderStaticReadouts();
+        drawDilationCurve();
+      }
+
+      // =========================================================================
+      // 3. UI FORMATTING & READOUT UPDATES
+      // =========================================================================
+      function formatRatioHeadline(earthYearsPerHr, gamma) {
+        if (earthYearsPerHr >= 1.0) {
+          return `${earthYearsPerHr.toFixed(earthYearsPerHr >= 10 ? 1 : 2)} Earth Years`;
+        }
+        const days = earthYearsPerHr * 365.25;
+        if (days >= 1.5) return `${days.toFixed(1)} Earth Days`;
+        const hrs = gamma;
+        return `${hrs.toFixed(2)} Earth Hours`;
+      }
+
+      function formatSpinDisplay(eps) {
+        if (eps >= 0.999) return '0.000 (Schwarzschild)';
+        if (eps >= 1e-4) return `${(1 - eps).toFixed(4)}`;
+        const exp = Math.floor(Math.log10(eps));
+        const mant = (eps / Math.pow(10, exp)).toFixed(2);
+        return `1 − ${mant}×10^(${exp})`;
+      }
+
+      function formatDurationShort(sec) {
+        if (sec < 120) return `${sec.toFixed(1)} sec`;
+        if (sec < 7200) return `${(sec / 60).toFixed(2)} min`;
+        if (sec < 172800) return `${(sec / 3600).toFixed(2)} hrs`;
+        if (sec < SEC_PER_YEAR) return `${(sec / 86400).toFixed(1)} days`;
+        return `${(sec / SEC_PER_YEAR).toFixed(2)} yrs`;
+      }
+
+      function renderStaticReadouts() {
+        const p = state.phys;
+
+        // Sliders readout
+        document.getElementById('valDist').textContent =
+          p.deltaAboveIsco === 0
+            ? '0.00000 M (At ISCO)'
+            : (p.deltaAboveIsco < 0.01 ? `+${p.deltaAboveIsco.toExponential(2)} M` : `+${p.deltaAboveIsco.toFixed(2)} M (r=${p.rM.toFixed(2)}M)`);
+        document.getElementById('valSpin').textContent = formatSpinDisplay(p.eps);
+        const mExp = Math.floor(Math.log10(p.massSolar));
+        const mMant = (p.massSolar / Math.pow(10, mExp)).toFixed(2);
+        document.getElementById('valMass').textContent = `${mMant} × 10^${mExp} M☉`;
+        document.getElementById('valGrav').textContent = `${state.planetG.toFixed(2)} g (${(state.planetG * G_EARTH).toFixed(2)} m/s²)`;
+        document.getElementById('valRock').textContent = `${state.rockingPct}%`;
+
+        // Hero Bridge
+        document.getElementById('ratioBig').textContent = formatRatioHeadline(p.earthYearsPerMillerHour, p.gamma);
+        document.getElementById('gammaVal').textContent = p.gamma >= 1000 ? `${Math.round(p.gamma).toLocaleString()}×` : `${p.gamma.toFixed(3)}×`;
+        document.getElementById('rateVal').textContent = p.dTauDt < 0.001 ? p.dTauDt.toExponential(3) : p.dTauDt.toFixed(5);
+        document.getElementById('earthRateBadge').textContent =
+          p.earthYearsPerMillerHour >= 0.5
+            ? `${p.earthYearsPerMillerHour.toFixed(2)} YR / HR`
+            : `${p.gamma.toFixed(2)} HR / HR`;
+
+        // Clock subtitles & small stats
+        document.getElementById('millerLocSub').textContent =
+          `r = ${p.rM < 1.01 ? p.rM.toFixed(6) : p.rM.toFixed(3)} M • ${state.planetG.toFixed(2)} G Surface`;
+        document.getElementById('millerVel').textContent = `${p.vLocalC.toFixed(3)} c`;
+        document.getElementById('tickEarthEq').textContent =
+          p.earthHrsPerTick >= 24
+            ? `${(p.earthHrsPerTick / 24).toFixed(2)} days`
+            : (p.earthHrsPerTick >= 1 ? `${p.earthHrsPerTick.toFixed(2)} hrs` : `${(p.earthHrsPerTick * 3600).toFixed(1)} sec`);
+        document.getElementById('daysPerSec').textContent =
+          p.earthDaysPerMillerSec >= 0.01
+            ? `${p.earthDaysPerMillerSec.toFixed(3)} days`
+            : `${(p.gamma).toFixed(2)} sec`;
+
+        // Kerr Metric exact box
+        document.getElementById('mRPlus').textContent = `${p.rPlus < 1.01 ? p.rPlus.toFixed(7) : p.rPlus.toFixed(4)} M`;
+        document.getElementById('mIsco').textContent = `${p.rIsco < 1.01 ? p.rIsco.toFixed(7) : p.rIsco.toFixed(4)} M`;
+        document.getElementById('mOrbitR').textContent = `${p.rM < 1.01 ? p.rM.toFixed(7) : p.rM.toFixed(4)} M`;
+        const gap = p.rM - p.rPlus;
+        document.getElementById('mGap').textContent = gap < 0.01 ? `${gap.toExponential(2)} M` : `${gap.toFixed(3)} M`;
+        document.getElementById('mRg').textContent = `${(p.rg / AU_M).toFixed(3)} AU`;
+        document.getElementById('mPeriod').textContent = formatDurationShort(p.tProperSec);
+        document.getElementById('mCoordPeriod').textContent = formatDurationShort(p.tCoordSec);
+        document.getElementById('mRedshift').textContent = p.gamma >= 100 ? Math.round(p.gamma - 1).toLocaleString() : (p.gamma - 1).toFixed(3);
+
+        // Tidal Wave Footer
+        const wfFt = p.waveHeightFt >= 100 ? `${Math.round(p.waveHeightFt).toLocaleString()} ft` : `${p.waveHeightFt.toFixed(1)} ft`;
+        const wfM = p.waveHeightM >= 100 ? `${Math.round(p.waveHeightM).toLocaleString()} m` : `${p.waveHeightM.toFixed(1)} m`;
+        document.getElementById('wfHeightFt').textContent = wfFt;
+        document.getElementById('wfHeightM').textContent = wfM;
+        document.getElementById('wfPeriod').textContent = p.wavePeriodHr < 48 ? `~${p.wavePeriodHr.toFixed(2)} hrs` : `~${(p.wavePeriodHr / 24).toFixed(1)} days`;
+        document.getElementById('wfGrad').textContent = `${p.tidalGrad.toExponential(2)} s⁻²`;
+        document.getElementById('wfAccel').textContent = `${p.tidalAccelG.toFixed(2)} g`;
+        document.getElementById('wfRoche').textContent = `${Math.round(p.rochePct)}% ${p.isDisrupted ? '(SHREDDED)' : (p.rochePct > 70 ? '(Extreme)' : '(Safe)')}`;
+
+        const rocheCell = document.getElementById('wfRocheCell');
+        rocheCell.className = `vf-cell ${p.isDisrupted ? 'crimson' : (p.rochePct > 70 ? 'amber' : 'cyan')}`;
+
+        document.getElementById('waveHeadSub').textContent =
+          p.isDisrupted
+            ? `ROCHE LIMIT EXCEEDED // ${wfFt.toUpperCase()} TIDAL CRUST BREAKUP`
+            : `${wfFt.toUpperCase()} // ${wfM.toUpperCase()} ${p.waveHeightFt > 1500 ? 'MONSTER WAVE' : 'TIDAL SWELL'}`;
+
+        document.getElementById('curveMarkerLbl').textContent =
+          `Current: ${p.gamma >= 1000 ? Math.round(p.gamma).toLocaleString() : p.gamma.toFixed(2)}×`;
+
+        // Status Banner
+        const banner = document.getElementById('statusBanner');
+        if (p.isDisrupted) {
+          banner.className = 'status-banner danger';
+          banner.textContent = `ROCHE LIMIT EXCEEDED (${Math.round(p.rochePct)}%): Tidal stretch (${p.tidalAccelG.toFixed(1)}g across planet) rips Miller's crust apart into an accretion ring! Increase Gargantua's mass or orbit radius.`;
+        } else if (p.earthYearsPerMillerHour >= 5.0) {
+          banner.className = 'status-banner warn';
+          banner.textContent = `CANONICAL EXTREME KERR REGIME: 1 hr = ${p.earthYearsPerMillerHour.toFixed(2)} Earth yrs. Rocky mantle barely resists ${Math.round(p.rochePct)}% Roche tidal stress while ocean sloshes into ${wfFt} mountain waves.`;
+        } else if (p.aStar < 0.999) {
+          banner.className = 'status-banner';
+          banner.textContent = `MODERATE / LOW SPIN REGIME: Because r_ISCO expands to ${p.rIsco.toFixed(2)} M, stable orbits cannot reach deep enough for 1 hr = 7 yrs (max dilation here is ${p.gamma.toFixed(2)}×).`;
+        } else {
+          banner.className = 'status-banner';
+          banner.textContent = `SAFE ORBITAL CORRIDOR: Outside the deep gravity well (r = ${p.rM.toFixed(2)} M). Time dilation is modest (${p.gamma.toFixed(2)}×) and oceans remain calm (${wfFt}).`;
+        }
+      }
+
+      // =========================================================================
+      // 4. PROCEDURAL WEB AUDIO (1.25s "MOUNTAINS" TICK + DEEP SPACE ORGAN)
+      // =========================================================================
+      let audioCtx = null, masterGain = null, droneFilter = null, audioOn = false;
+
+      function playClockTick() {
+        if (!audioOn || !audioCtx || !masterGain) return;
+        try {
+          const now = audioCtx.currentTime;
+          // Crisp resonant metronome click (inspired by the 1.25s Earth-day pulse)
+          const osc = audioCtx.createOscillator();
+          const sub = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1046.5, now);
+          osc.frequency.exponentialRampToValueAtTime(180, now + 0.055);
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(110, now);
+          sub.frequency.exponentialRampToValueAtTime(48, now + 0.14);
+
+          g.gain.setValueAtTime(0.28, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+
+          osc.connect(g);
+          sub.connect(g);
+          g.connect(masterGain);
+          osc.start(now); sub.start(now);
+          osc.stop(now + 0.18); sub.stop(now + 0.18);
+        } catch (err) {
+          console.warn('Audio tick skipped:', err);
+        }
+      }
+
+      function toggleAudio() {
+        const btn = document.getElementById('btnAudio');
+        try {
+          if (!audioOn) {
+            if (!audioCtx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              audioCtx = new AC();
+              masterGain = audioCtx.createGain();
+              masterGain.gain.value = 0.0001;
+              droneFilter = audioCtx.createBiquadFilter();
+              droneFilter.type = 'lowpass';
+              droneFilter.frequency.value = 280;
+              droneFilter.Q.value = 1.1;
+              droneFilter.connect(masterGain);
+              masterGain.connect(audioCtx.destination);
+
+              // Subtle A-minor deep pipe-organ ambient chord
+              [55.0, 110.0, 164.81, 220.0, 261.63].forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                osc.type = idx < 2 ? 'sine' : 'triangle';
+                osc.frequency.value = freq;
+                osc.detune.value = (idx - 2) * 2.5;
+                const g = audioCtx.createGain();
+                g.gain.value = idx < 2 ? 0.18 : 0.045;
+                osc.connect(g);
+                g.connect(droneFilter);
+                osc.start();
+              });
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            masterGain.gain.setTargetAtTime(0.24, audioCtx.currentTime, 0.35);
+            audioOn = true;
+            btn.textContent = '1.25s TICK AUDIO: ON';
+            btn.classList.add('active');
+            playClockTick();
+          } else {
+            if (masterGain && audioCtx) {
+              masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+            }
+            audioOn = false;
+            btn.textContent = '1.25s TICK AUDIO: OFF';
+            btn.classList.remove('active');
+          }
+        } catch (err) {
+          console.warn('Web Audio unavailable:', err);
+        }
+      }
+
+      // =========================================================================
+      // 5. STARFIELD & ANALOG CLOCK RENDERERS
+      // =========================================================================
+      const starCanvas = document.getElementById('starfield');
+      const starCtx = starCanvas.getContext('2d');
+      let stars = [];
+
+      function initStars() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        starCanvas.width = window.innerWidth * dpr;
+        starCanvas.height = window.innerHeight * dpr;
+        starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        stars = Array.from({ length: 130 }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 1.2 + 0.3,
+          a: Math.random() * 0.5 + 0.15,
+          p: Math.random() * Math.PI * 2,
+          s: Math.random() * 0.0025 + 0.001
+        }));
+      }
+
+      function drawStars(now) {
+        starCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (const st of stars) {
+          const al = st.a * (0.65 + 0.35 * Math.sin(now * st.s + st.p));
+          starCtx.fillStyle = `rgba(226, 232, 240, ${al.toFixed(3)})`;
+          starCtx.beginPath();
+          starCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          starCtx.fill();
+        }
+      }
+
+      function drawAnalogClock(canvasId, totalSeconds, accentColor, isRapidEarth) {
+        const c = document.getElementById(canvasId);
+        const ctx = c.getContext('2d');
+        const w = c.clientWidth || 116;
+        const h = c.clientHeight || 116;
+        const cx = w / 2, cy = h / 2, rad = Math.min(w, h) * 0.44;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Dial background
+        const bg = ctx.createRadialGradient(cx, cy, rad * 0.1, cx, cy, rad);
+        bg.addColorStop(0, '#0c1526');
+        bg.addColorStop(1, '#04070d');
+        ctx.fillStyle = bg;
+        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill();
+
+        // Outer ring
+        ctx.strokeStyle = accentColor;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // 12 hour ticks
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+          const inner = i % 3 === 0 ? rad * 0.77 : rad * 0.86;
+          ctx.strokeStyle = i % 3 === 0 ? accentColor : 'rgba(148,163,184,0.45)';
+          ctx.lineWidth = i % 3 === 0 ? 1.8 : 1;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * inner, cy + Math.sin(a) * inner);
+          ctx.lineTo(cx + Math.cos(a) * (rad * 0.94), cy + Math.sin(a) * (rad * 0.94));
+          ctx.stroke();
+        }
+
+        // For high-speed Earth clock, show motion blur arc if days are flying by!
+        if (isRapidEarth && state.phys.gamma * state.timeScale > 500) {
+          const dayAngle = ((totalSeconds / 86400) % 1) * Math.PI * 2 - Math.PI / 2;
+          const yrAngle = ((totalSeconds / SEC_PER_YEAR) % 1) * Math.PI * 2 - Math.PI / 2;
+
+          // Swirling golden blur ring representing racing hours
+          ctx.strokeStyle = 'rgba(245, 166, 35, 0.28)';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad * 0.65, dayAngle - 1.4, dayAngle);
+          ctx.stroke();
+
+          // Year hand (bold amber)
+          ctx.strokeStyle = '#f5a623';
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(yrAngle) * rad * 0.58, cy + Math.sin(yrAngle) * rad * 0.58);
+          ctx.stroke();
+
+          // Day hand (fast bright gold)
+          ctx.strokeStyle = '#fde68a';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(dayAngle) * rad * 0.80, cy + Math.sin(dayAngle) * rad * 0.80);
+          ctx.stroke();
+        } else {
+          // Standard HH / MM / SS hands
+          const secA = ((totalSeconds % 60) / 60) * Math.PI * 2 - Math.PI / 2;
+          const minA = (((totalSeconds / 60) % 60) / 60) * Math.PI * 2 - Math.PI / 2;
+          const hrA = (((totalSeconds / 3600) % 12) / 12) * Math.PI * 2 - Math.PI / 2;
+
+          ctx.lineCap = 'round';
+          // Hour hand
+          ctx.strokeStyle = '#f1f5f9';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(hrA) * rad * 0.48, cy + Math.sin(hrA) * rad * 0.48); ctx.stroke();
+          // Minute hand
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(minA) * rad * 0.70, cy + Math.sin(minA) * rad * 0.70); ctx.stroke();
+          // Second hand
+          ctx.strokeStyle = accentColor;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(secA) * rad * 0.82, cy + Math.sin(secA) * rad * 0.82); ctx.stroke();
+        }
+
+        // Center hub
+        ctx.fillStyle = accentColor;
+        ctx.beginPath(); ctx.arc(cx, cy, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // =========================================================================
+      // 6. CANVAS A: GARGANTUA KERR ORBIT & TIME DILATION CURVE
+      // =========================================================================
+      const orbitCanvas = document.getElementById('orbitCanvas');
+      const orbitCtx = orbitCanvas.getContext('2d');
+      const curveCanvas = document.getElementById('dilationCurve');
+      const curveCtx = curveCanvas.getContext('2d');
+
+      function drawOrbitScene() {
+        const w = orbitCanvas.clientWidth || 450;
+        const h = orbitCanvas.clientHeight || 360;
+        const ctx = orbitCtx;
+        const p = state.phys;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Deep background radial gradient
+        const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+        bg.addColorStop(0, '#130e08');
+        bg.addColorStop(0.38, '#070b14');
+        bg.addColorStop(1, '#020408');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w * 0.5, cy = h * 0.5;
+        const maxR = Math.min(w, h) * 0.43;
+
+        // Nonlinear log-radial mapper so tiny r - r_+ gaps near ISCO are clearly distinguishable
+        const rHorizonPx = maxR * 0.24;
+        const mapRadius = (rM) => {
+          const gap = Math.max(0, rM - p.rPlus);
+          if (gap <= 1e-8) return rHorizonPx;
+          // Smooth log-compressed mapping from gap=1e-6 up to gap=30M
+          const norm = Math.log10(1 + gap * 12000) / Math.log10(1 + 30 * 12000);
+          return rHorizonPx + norm * (maxR - rHorizonPx);
+        };
+
+        const rErgoPx = mapRadius(2.0);
+        const rIscoPx = mapRadius(p.rIsco);
+        const rMillerPx = mapRadius(p.rM);
+        const rEndurancePx = mapRadius(10.0);
+
+        // Faint golden accretion disk halo
+        const disk = ctx.createRadialGradient(cx, cy, rHorizonPx * 0.95, cx, cy, maxR * 0.95);
+        disk.addColorStop(0.0, 'rgba(245, 166, 35, 0.35)');
+        disk.addColorStop(0.28, 'rgba(245, 166, 35, 0.14)');
+        disk.addColorStop(0.65, 'rgba(56, 189, 248, 0.05)');
+        disk.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = disk;
+        ctx.beginPath(); ctx.arc(cx, cy, maxR * 0.95, 0, Math.PI * 2); ctx.fill();
+
+        // Ergosphere boundary (r = 2M on equator)
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(245, 166, 35, 0.35)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.arc(cx, cy, rErgoPx, 0, Math.PI * 2); ctx.stroke();
+
+        // Prograde ISCO ring
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.65)';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(cx, cy, rIscoPx, 0, Math.PI * 2); ctx.stroke();
+
+        // Endurance Parking Orbit (10M)
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(cx, cy, rEndurancePx, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Miller's Planet Orbit Track
+        ctx.strokeStyle = p.isDisrupted ? 'rgba(244, 63, 94, 0.85)' : 'rgba(56, 189, 248, 0.65)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(cx, cy, rMillerPx, 0, Math.PI * 2); ctx.stroke();
+
+        // Frame-dragging swirl arrows around Gargantua (strength proportional to spin a*)
+        if (p.aStar > 0.05) {
+          ctx.strokeStyle = `rgba(245, 166, 35, ${(0.18 + 0.35 * p.aStar).toFixed(2)})`;
+          ctx.lineWidth = 1.2;
+          for (let k = 0; k < 4; k++) {
+            const a0 = state.animTime * (0.4 + p.aStar * 1.4) + k * (Math.PI / 2);
+            const rSwirl = rHorizonPx * 1.18;
+            ctx.beginPath();
+            ctx.arc(cx, cy, rSwirl, a0, a0 + 0.55);
+            ctx.stroke();
+          }
+        }
+
+        // Event Horizon core + glowing photon edge
+        ctx.save();
+        ctx.shadowColor = '#f5a623';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = '#000000';
+        ctx.strokeStyle = '#fde68a';
+        ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.arc(cx, cy, rHorizonPx, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        // Miller's Planet marker (or shredded ring if Roche exceeded)
+        const mx = cx + Math.cos(state.orbitPhase) * rMillerPx;
+        const my = cy + Math.sin(state.orbitPhase) * rMillerPx;
+
+        if (p.isDisrupted) {
+          // Tidal debris stream along orbit
+          ctx.save();
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = 3.5;
+          ctx.shadowColor = '#f43f5e';
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rMillerPx, state.orbitPhase - 0.55, state.orbitPhase + 0.55);
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          // Tidal elongation ellipsoid pointed toward Gargantua!
+          ctx.save();
+          ctx.translate(mx, my);
+          ctx.rotate(state.orbitPhase);
+          const stretch = 1.0 + Math.min(0.65, 0.32 * p.tidalStress);
+          ctx.scale(stretch, 1.0 / Math.sqrt(stretch));
+          ctx.fillStyle = '#38bdf8';
+          ctx.shadowColor = '#38bdf8';
+          ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(0, 0, 6.2, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        // Endurance spacecraft ring icon at 10M
+        const ex = cx + Math.cos(state.endurancePhase) * rEndurancePx;
+        const ey = cy + Math.sin(state.endurancePhase) * rEndurancePx;
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(ex, ey, 4.5, 0, Math.PI * 2); ctx.stroke();
+
+        // Clean technical callout labels
+        ctx.font = '600 9.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde68a';
+        ctx.fillText('GARGANTUA', cx, cy - 3);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(`r₊=${p.rPlus.toFixed(3)}M`, cx, cy + 10);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText("MILLER'S PLANET", mx + 10, my - 4);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText('ENDURANCE (10M)', ex + 9, ey + 3);
+
+        // Top-left legend inside orbit canvas
+        ctx.fillStyle = 'rgba(244,63,94,0.9)';
+        ctx.fillText(`--- ISCO: ${p.rIsco < 1.01 ? p.rIsco.toFixed(6) : p.rIsco.toFixed(2)} M`, 12, 20);
+        ctx.fillStyle = 'rgba(245,166,35,0.85)';
+        ctx.fillText('--- ERGOSPHERE: 2.00 M', 12, 34);
+      }
+
+      function drawDilationCurve() {
+        const w = curveCanvas.clientWidth || 420;
+        const h = curveCanvas.clientHeight || 82;
+        const ctx = curveCtx;
+        const p = state.phys;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 8, padR = 8, padT = 8, padB = 14;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        const maxLogG = 5.2; // up to ~158,000x
+
+        // Horizontal reference grid (10x, 1000x, 61364x)
+        const refs = [
+          { yVal: Math.log10(61364), col: 'rgba(245, 166, 35, 0.5)', lbl: '7 yr/hr' },
+          { yVal: 3.0, col: 'rgba(148, 163, 184, 0.2)', lbl: '10³×' },
+          { yVal: 1.0, col: 'rgba(148, 163, 184, 0.2)', lbl: '10×' }
+        ];
+        ctx.font = '600 8.5px "JetBrains Mono", monospace';
+        for (const rf of refs) {
+          const py = padT + ph * (1 - rf.yVal / maxLogG);
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = rf.col;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(padL + pw, py); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = rf.col;
+          ctx.textAlign = 'right';
+          ctx.fillText(rf.lbl, padL + pw - 2, py - 2);
+        }
+
+        // Plot log10(dt/dtau) across slider range [0..100] for current spin a*
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const rVal = p.rIsco + sliderToDeltaR(i);
+          const g = 1.0 / computeKerrDilation(rVal, p.eps);
+          const logG = Math.min(maxLogG, Math.max(0, Math.log10(g)));
+          const px = padL + (i / 100) * pw;
+          const py = padT + ph * (1 - logG / maxLogG);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Current position glowing dot
+        const curLog = Math.min(maxLogG, Math.max(0, Math.log10(p.gamma)));
+        const curX = padL + (state.distSlider / 100) * pw;
+        const curY = padT + ph * (1 - curLog / maxLogG);
+        ctx.fillStyle = '#f5a623';
+        ctx.shadowColor = '#f5a623';
+        ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.arc(curX, curY, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // =========================================================================
+      // 7. CANVAS B: 4,000-FT TIDAL WAVE & HORIZON VISUALIZER
+      // =========================================================================
+      const waveCanvas = document.getElementById('waveCanvas');
+      const waveCtx = waveCanvas.getContext('2d');
+
+      function drawWaveScene() {
+        const w = waveCanvas.clientWidth || 450;
+        const h = waveCanvas.clientHeight || 360;
+        const ctx = waveCtx;
+        const p = state.phys;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Moody Miller's Planet overcast pale-teal/slate sky
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.85);
+        if (p.isDisrupted) {
+          sky.addColorStop(0, '#1a060c');
+          sky.addColorStop(0.55, '#3b0e18');
+          sky.addColorStop(1, '#12080d');
+        } else {
+          sky.addColorStop(0, '#09111f');
+          sky.addColorStop(0.55, '#192a3d');
+          sky.addColorStop(1, '#2c4154');
+        }
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Looming Gargantua silhouette on the pale misty horizon!
+        const bhX = w * 0.25, bhY = h * 0.42;
+        const bhR = Math.min(w, h) * (0.12 + 0.12 * Math.max(0, 1 - state.distSlider / 100));
+        ctx.save();
+        // Luminous misty accretion glow behind clouds
+        const bhGlow = ctx.createRadialGradient(bhX, bhY, bhR * 0.75, bhX, bhY, bhR * 2.4);
+        bhGlow.addColorStop(0, 'rgba(255, 224, 165, 0.55)');
+        bhGlow.addColorStop(0.4, 'rgba(245, 166, 35, 0.18)');
+        bhGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = bhGlow;
+        ctx.beginPath(); ctx.arc(bhX, bhY, bhR * 2.4, 0, Math.PI * 2); ctx.fill();
+
+        // Thin lensed disk streak
+        ctx.strokeStyle = 'rgba(255, 226, 175, 0.52)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(bhX, bhY, bhR * 2.2, bhR * 0.22, -0.14, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Dark silhouette core
+        ctx.fillStyle = 'rgba(6, 10, 18, 0.92)';
+        ctx.strokeStyle = 'rgba(255, 220, 160, 0.65)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(bhX, bhY, bhR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        // Sea level baseline (ankle-deep reflective flats)
+        const seaY = h * 0.86;
+        const maxScaleFt = Math.max(5000, p.waveHeightFt * 1.18);
+        const usableH = seaY - 34;
+        const ftToY = (ft) => seaY - (ft / maxScaleFt) * usableH;
+
+        // Subtle altitude ruler ticks (Right side)
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
+        ctx.font = '600 9px "JetBrains Mono", monospace';
+        ctx.textAlign = 'right';
+        const stepFt = maxScaleFt > 10000 ? 4000 : 1000;
+        for (let ft = stepFt; ft < maxScaleFt; ft += stepFt) {
+          const ry = ftToY(ft);
+          ctx.setLineDash([2, 4]);
+          ctx.beginPath(); ctx.moveTo(14, ry); ctx.lineTo(w - 14, ry); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillText(`${ft.toLocaleString()} ft`, w - 14, ry - 3);
+        }
+
+        // Reference Landmark Silhouettes (for awe-inspiring scale!)
+        const drawLandmark = (xPos, heightFt, label) => {
+          const topY = ftToY(heightFt);
+          if (seaY - topY < 6) return;
+          ctx.save();
+          ctx.fillStyle = 'rgba(245, 166, 35, 0.28)';
+          ctx.strokeStyle = 'rgba(245, 166, 35, 0.65)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(xPos - 7, seaY);
+          ctx.lineTo(xPos - 3, topY + (seaY - topY) * 0.35);
+          ctx.lineTo(xPos, topY);
+          ctx.lineTo(xPos + 3, topY + (seaY - topY) * 0.35);
+          ctx.lineTo(xPos + 7, seaY);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = 'rgba(253, 230, 138, 0.85)';
+          ctx.textAlign = 'center';
+          ctx.font = '600 8.5px "JetBrains Mono", monospace';
+          ctx.fillText(label, xPos, topY - 5);
+          ctx.restore();
+        };
+        drawLandmark(w * 0.14, 1454, 'EMPIRE ST (1,454ft)');
+        drawLandmark(w * 0.31, 2717, 'BURJ KHALIFA (2,717ft)');
+
+        // Approaching Colossal Tidal Wall ("Those aren't mountains... they're waves")
+        const waveTopY = ftToY(p.waveHeightFt);
+        const crestX = w * 0.66 - Math.sin(state.animTime * 0.55) * 14;
+        const surge = Math.sin(state.animTime * 1.4) * 4;
+
+        ctx.save();
+        const waveGrad = ctx.createLinearGradient(crestX - 80, waveTopY, w, seaY);
+        if (p.isDisrupted) {
+          waveGrad.addColorStop(0, 'rgba(244, 63, 94, 0.88)');
+          waveGrad.addColorStop(0.5, 'rgba(136, 19, 55, 0.92)');
+          waveGrad.addColorStop(1, 'rgba(30, 10, 20, 0.96)');
+        } else {
+          waveGrad.addColorStop(0, 'rgba(125, 211, 252, 0.85)');
+          waveGrad.addColorStop(0.22, 'rgba(30, 74, 102, 0.92)');
+          waveGrad.addColorStop(0.75, 'rgba(12, 30, 48, 0.96)');
+          waveGrad.addColorStop(1, 'rgba(6, 15, 28, 0.99)');
+        }
+
+        ctx.fillStyle = waveGrad;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.35, seaY);
+        // Steep concave approaching water face rising to towering mountain crest
+        ctx.bezierCurveTo(
+          crestX - 58, seaY - (seaY - waveTopY) * 0.08,
+          crestX - 38, waveTopY + (seaY - waveTopY) * 0.34,
+          crestX, waveTopY + surge
+        );
+        // Curling overhanging foam lip & massive broad rear slope
+        ctx.bezierCurveTo(
+          crestX + 26, waveTopY - 6 + surge,
+          crestX + 75, waveTopY + (seaY - waveTopY) * 0.14,
+          w + 10, waveTopY + (seaY - waveTopY) * 0.28
+        );
+        ctx.lineTo(w + 10, seaY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Luminous frothy mist & spray along the curling crest
+        ctx.strokeStyle = p.isDisrupted ? 'rgba(253, 164, 175, 0.9)' : 'rgba(224, 242, 254, 0.85)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(crestX - 18, waveTopY + (seaY - waveTopY) * 0.18);
+        ctx.quadraticCurveTo(crestX - 4, waveTopY - 4 + surge, crestX + 28, waveTopY + 5 + surge);
+        ctx.stroke();
+
+        // Drifting mist particles blown off the crest
+        for (let i = 0; i < 16; i++) {
+          const ph = ((state.animTime * 0.6 + i * 0.21) % 1);
+          const px = crestX - ph * 52 - (i % 4) * 6;
+          const py = waveTopY + surge + Math.sin(i * 2.1 + state.animTime) * 10 + ph * 14;
+          ctx.fillStyle = `rgba(224, 242, 254, ${((1 - ph) * 0.55).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(px, py, 1.5 + ph * 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+
+        // Reflective shallow ocean floor
+        const seaGrad = ctx.createLinearGradient(0, seaY, 0, h);
+        seaGrad.addColorStop(0, '#163047');
+        seaGrad.addColorStop(1, '#07111e');
+        ctx.fillStyle = seaGrad;
+        ctx.fillRect(0, seaY, w, h - seaY);
+
+        // Animated ripples on ankle-deep water
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.22)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 5; i++) {
+          const ry = seaY + 7 + i * 9;
+          const shift = ((state.animTime * 18 + i * 35) % 40);
+          ctx.beginPath();
+          ctx.moveTo(15 + shift, ry);
+          ctx.lineTo(w * 0.55 + shift, ry);
+          ctx.stroke();
+        }
+
+        // Tiny Ranger Spacecraft resting on the shallow water for scale!
+        const rx = w * 0.42, ry = seaY - 2 + Math.sin(state.animTime * 2.6) * 1.2;
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.moveTo(rx - 10, ry);
+        ctx.lineTo(rx + 12, ry);
+        ctx.lineTo(rx + 4, ry - 4.5);
+        ctx.lineTo(rx - 6, ry - 4.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '600 8.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('RANGER-1', rx, ry + 13);
+
+        // Peak Crest Height Callout Tag
+        ctx.save();
+        const tagY = Math.max(24, waveTopY - 8 + surge);
+        ctx.strokeStyle = '#f5a623';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(crestX, waveTopY + surge); ctx.lineTo(crestX, tagY); ctx.stroke();
+        ctx.fillStyle = 'rgba(4, 7, 13, 0.86)';
+        ctx.beginPath(); ctx.roundRect(crestX - 66, tagY - 19, 132, 18, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 9.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${Math.round(p.waveHeightFt).toLocaleString()} FT (${Math.round(p.waveHeightM).toLocaleString()} M)`, crestX, tagY - 7);
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // 8. CLOCK FORMATTING & MAIN ANIMATION LOOP
+      // =========================================================================
+      function updateClockDOM() {
+        // Miller's Planet digital clock (HH:MM:SS.cc)
+        const ms = state.millerSec;
+        const mDays = Math.floor(ms / 86400);
+        const mHrs = Math.floor((ms % 86400) / 3600);
+        const mMin = Math.floor((ms % 3600) / 60);
+        const mSec = ms % 60;
+        const mWholeS = Math.floor(mSec);
+        const mCent = Math.floor((mSec - mWholeS) * 100);
+        const pad2 = (n) => String(n).padStart(2, '0');
+
+        document.getElementById('millerDigital').textContent =
+          `${pad2(mHrs)}:${pad2(mMin)}:${pad2(mWholeS)}.${pad2(mCent)}`;
+        document.getElementById('millerElapsed').textContent =
+          `ELAPSED: ${mDays} d ${pad2(mHrs)} h ${pad2(mMin)} m ${pad2(mWholeS)} s`;
+
+        // Earth Coordinate Time digital clock
+        const es = state.earthSec;
+        const eYearsFloat = es / SEC_PER_YEAR;
+        const eYears = Math.floor(eYearsFloat);
+        const remAfterY = es - eYears * SEC_PER_YEAR;
+        const eDays = Math.floor(remAfterY / 86400);
+        const remAfterD = remAfterY - eDays * 86400;
+        const eHrs = Math.floor(remAfterD / 3600);
+        const eMin = Math.floor((remAfterD % 3600) / 60);
+
+        document.getElementById('earthDigital').textContent =
+          `${String(eYears).padStart(2, '0')}y ${String(eDays).padStart(3, '0')}d ${pad2(eHrs)}:${pad2(eMin)}`;
+
+        // Calendar date starting from canonical mission arrival year 2067
+        const calYear = 2067 + eYears;
+        const approxMonth = Math.min(12, Math.floor(eDays / 30.4375) + 1);
+        const approxDay = Math.min(31, Math.floor(eDays % 30.4375) + 1);
+        document.getElementById('earthCalendar').textContent =
+          `EARTH DATE: ${calYear}-${pad2(approxMonth)}-${pad2(approxDay)} (T+${eYearsFloat.toFixed(2)} YR)`;
+
+        document.getElementById('romillyWait').textContent = `${eYearsFloat.toFixed(2)} yrs`;
+
+        // Cooper / Murph / Romilly biological ages
+        const cooperAge = 35.0 + ms / SEC_PER_YEAR;
+        const murphAge = 10.0 + eYearsFloat;
+        const romillyAge = 42.0 + eYearsFloat;
+
+        document.getElementById('ageCooper').textContent = `${cooperAge.toFixed(2)} yrs`;
+        document.getElementById('ageMurph').textContent = `${murphAge.toFixed(2)} yrs`;
+        document.getElementById('ageRomilly').textContent = `${romillyAge.toFixed(2)} yrs`;
+
+        const murphNote = document.getElementById('murphNote');
+        if (murphAge >= cooperAge && murphAge < 90) {
+          murphNote.textContent = 'Same age or older than Cooper!';
+          murphNote.style.color = '#f5a623';
+        } else if (murphAge >= 90) {
+          murphNote.textContent = 'Decades past Cooper Station era';
+          murphNote.style.color = '#f43f5e';
+        } else {
+          murphNote.textContent = 'Waiting back on Earth';
+          murphNote.style.color = '#94a3b8';
+        }
+
+        const romillyNote = document.getElementById('romillyNote');
+        if (eYearsFloat >= 23.0) {
+          romillyNote.textContent = '"I\'ve waited years..." (23+ yr milestone)';
+          romillyNote.style.color = '#f5a623';
+        } else {
+          romillyNote.textContent = 'Studying Gargantua in orbit';
+          romillyNote.style.color = '#94a3b8';
+        }
+
+        // Draw analog dials
+        drawAnalogClock('millerAnalog', ms, '#38bdf8', false);
+        drawAnalogClock('earthAnalog', es, '#f5a623', true);
+      }
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const ids = ['millerAnalog', 'earthAnalog', 'orbitCanvas', 'dilationCurve', 'waveCanvas'];
+        for (const id of ids) {
+          const c = document.getElementById(id);
+          const rect = c.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            c.width = Math.round(rect.width * dpr);
+            c.height = Math.round(rect.height * dpr);
+            c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+        }
+        drawDilationCurve();
+      }
+
+      function animate(now) {
+        const dtReal = Math.min(0.05, Math.max(0.0001, (now - state.lastMs) / 1000));
+        state.lastMs = now;
+        state.animTime += dtReal;
+
+        // Advance orbital animations smoothly
+        const orbVisualRate = 0.55 + (1.0 - state.distSlider / 100.0) * 0.95;
+        state.orbitPhase += dtReal * orbVisualRate;
+        state.endurancePhase += dtReal * 0.22;
+
+        // Advance relativistic clocks
+        if (state.missionTargetSec !== null) {
+          // Smooth fast-forward through the iconic 3h 17m surface stay
+          const rem = state.missionTargetSec - state.millerSec;
+          const step = Math.min(rem, dtReal * 2400); // completes ~3h17m in ~5 seconds
+          state.millerSec += step;
+          state.earthSec += step * state.phys.gamma;
+          if (state.millerSec >= state.missionTargetSec - 0.1) {
+            state.millerSec = state.missionTargetSec;
+            state.missionTargetSec = null;
+          }
+        } else if (state.playing) {
+          const dMiller = dtReal * state.timeScale;
+          state.millerSec += dMiller;
+          state.earthSec += dMiller * state.phys.gamma;
+        }
+
+        // 1.25-second iconic pulse detection (triggers visual flash + Web Audio tick)
+        const tickIdx = Math.floor(state.animTime / 1.25);
+        if (tickIdx !== state.lastTickIdx && state.playing) {
+          state.lastTickIdx = tickIdx;
+          state.tickFlash = 0.28;
+          playClockTick();
+        }
+        if (state.tickFlash > 0) {
+          state.tickFlash = Math.max(0, state.tickFlash - dtReal);
+          document.getElementById('tickBadge').classList.toggle('pulse', state.tickFlash > 0.04);
+        }
+
+        // Modulate Web Audio filter depth with horizon proximity
+        if (audioOn && droneFilter && audioCtx) {
+          const prox = 1.0 - state.distSlider / 100.0;
+          droneFilter.frequency.setTargetAtTime(170 + prox * 360, audioCtx.currentTime, 0.12);
+        }
+
+        drawStars(now);
+        updateClockDOM();
+        drawOrbitScene();
+        drawWaveScene();
+
+        requestAnimationFrame(animate);
+      }
+
+      // =========================================================================
+      // 9. UI EVENT BINDINGS
+      // =========================================================================
+      function applyPreset(key) {
+        const pr = PRESETS[key];
+        if (!pr) return;
+        state.spinSlider = pr.spinSlider;
+        state.distSlider = pr.distSlider;
+        state.massLog = pr.massLog;
+        state.planetG = pr.planetG;
+        state.rockingPct = pr.rockingPct;
+
+        document.getElementById('slSpin').value = pr.spinSlider;
+        document.getElementById('slDist').value = pr.distSlider;
+        document.getElementById('slMass').value = pr.massLog;
+        document.getElementById('slGrav').value = pr.planetG;
+        document.getElementById('slRock').value = pr.rockingPct;
+
+        document.querySelectorAll('.preset-btn').forEach(b =>
+          b.classList.toggle('active', b.dataset.preset === key)
+        );
+        updatePhysics();
+      }
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+      });
+
+      const clearPresetActive = () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      };
+
+      document.getElementById('slDist').addEventListener('input', (e) => {
+        state.distSlider = parseFloat(e.target.value);
+        clearPresetActive();
+        updatePhysics();
+      });
+      document.getElementById('slSpin').addEventListener('input', (e) => {
+        state.spinSlider = parseFloat(e.target.value);
+        clearPresetActive();
+        updatePhysics();
+      });
+      document.getElementById('slMass').addEventListener('input', (e) => {
+        state.massLog = parseFloat(e.target.value);
+        clearPresetActive();
+        updatePhysics();
+      });
+      document.getElementById('slGrav').addEventListener('input', (e) => {
+        state.planetG = parseFloat(e.target.value);
+        clearPresetActive();
+        updatePhysics();
+      });
+      document.getElementById('slRock').addEventListener('input', (e) => {
+        state.rockingPct = parseFloat(e.target.value);
+        clearPresetActive();
+        updatePhysics();
+      });
+
+      // Clock Transport Controls
+      document.getElementById('btnPlay').addEventListener('click', () => {
+        state.playing = !state.playing;
+        document.getElementById('btnPlay').textContent = state.playing ? 'PAUSE' : 'PLAY';
+      });
+      document.getElementById('btnReset').addEventListener('click', () => {
+        state.millerSec = 0;
+        state.earthSec = 0;
+        state.missionTargetSec = null;
+      });
+      document.getElementById('btnAddHour').addEventListener('click', () => {
+        state.millerSec += 3600;
+        state.earthSec += 3600 * state.phys.gamma;
+      });
+      document.getElementById('btnMovieStay').addEventListener('click', () => {
+        applyPreset('miller');
+        state.millerSec = 0;
+        state.earthSec = 0;
+        state.playing = true;
+        document.getElementById('btnPlay').textContent = 'PAUSE';
+        // 3 hours 17 minutes 28 seconds on Miller's Planet = ~23 years, 4 months, 8 days on Earth
+        state.missionTargetSec = 3 * 3600 + 17 * 60 + 28;
+      });
+
+      document.querySelectorAll('.spd-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.timeScale = parseFloat(btn.dataset.spd);
+          document.querySelectorAll('.spd-btn').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.getElementById('btnAudio').addEventListener('click', toggleAudio);
+
+      window.addEventListener('resize', () => {
+        initStars();
+        resizeCanvases();
+      });
+
+      let initialized = false;
+      function initApp() {
+        if (initialized) return;
+        initialized = true;
+        initStars();
+        resizeCanvases();
+        updatePhysics();
+        state.lastMs = performance.now();
+        requestAnimationFrame(animate);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+      window.addEventListener('load', () => {
+        initStars();
+        resizeCanvases();
+      });
+    })();
+  </script>
+</body>
+</html>
