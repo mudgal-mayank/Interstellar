@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ENDURANCE // MODULE 04: THE DOCKING MANEUVER (67-68 RPM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #03060c;
+      --bg-panel: rgba(9, 15, 27, 0.90);
+      --bg-elev: rgba(15, 23, 42, 0.82);
+      --border: #1c2c47;
+      --border-amber: rgba(245, 166, 35, 0.50);
+      --border-cyan: rgba(56, 189, 248, 0.45);
+      --border-crimson: rgba(244, 63, 94, 0.55);
+      --amber: #f5a623;
+      --amber-soft: rgba(245, 166, 35, 0.15);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --crimson: #f43f5e;
+      --crimson-soft: rgba(244, 63, 94, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --text-main: #f1f5f9;
+      --text-dim: #94a3b8;
+      --text-muted: #64748b;
+      --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --font-ui: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .app {
+      max-width: 1840px;
+      margin: 0 auto;
+      padding: 10px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    /* TOP HEADER BAR */
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-amber);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: radial-gradient(circle at 50% 50%, rgba(245, 166, 35, 0.25), #03060c);
+      border: 1px solid rgba(245, 166, 35, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-head);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .brand-title span { color: var(--amber); }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+    .brand-sub b { color: var(--cyan); }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seg-bar {
+      display: inline-flex;
+      background: rgba(3, 6, 12, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--text-main); }
+    .seg-btn.active {
+      background: var(--amber-soft);
+      border-color: var(--border-amber);
+      color: var(--amber);
+    }
+    .seg-btn.active-c {
+      background: var(--cyan-soft);
+      border-color: var(--border-cyan);
+      color: var(--cyan);
+    }
+
+    .hud-btn {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .hud-btn:hover { color: var(--text-main); border-color: var(--cyan); }
+    .hud-btn.active {
+      background: var(--amber-soft);
+      border-color: var(--border-amber);
+      color: var(--amber);
+    }
+
+    /* MAIN 3-COLUMN COCKPIT WORKSPACE */
+    .cockpit-grid {
+      display: grid;
+      grid-template-columns: 315px minmax(0, 1fr) 325px;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card {
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-title {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .card-title .tag {
+      font-family: var(--font-mono);
+      font-size: 0.59rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* TARS RADIO TICKER */
+    .radio-box {
+      background: rgba(3, 6, 12, 0.85);
+      border: 1px solid var(--border-amber);
+      border-left: 3px solid var(--amber);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      line-height: 1.45;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+    }
+    .radio-speaker {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+    }
+    .radio-line { color: var(--text-main); }
+
+    /* METER BARS */
+    .meter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-dim);
+    }
+    .meter-head b { color: var(--text-main); }
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .meter-fill {
+      height: 100%;
+      width: 50%;
+      border-radius: 999px;
+      transition: width 0.08s linear, background-color 0.2s ease;
+    }
+
+    /* ALIGNMENT CHECKLIST */
+    .lock-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .lock-cell {
+      background: rgba(3, 6, 12, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .lock-cell.ok {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .lock-cell.warn {
+      border-color: rgba(245, 166, 35, 0.55);
+      background: rgba(245, 166, 35, 0.08);
+    }
+    .lock-cell .l {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .lock-cell .v {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .lock-cell.ok .v { color: var(--emerald); }
+
+    /* EQUATION BOX */
+    .eq-box {
+      background: rgba(3, 6, 12, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+    .eq-box .hl { color: var(--amber); font-weight: 600; }
+    .eq-box .cy { color: var(--cyan); font-weight: 600; }
+
+    /* CENTER VIEWPORT STAGE */
+    .viewport-panel {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .vp-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(3, 6, 12, 0.72);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+    }
+    .phase-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: var(--amber-soft);
+      border: 1px solid var(--border-amber);
+      color: var(--amber);
+    }
+    .phase-pill.docked {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.6);
+      color: var(--emerald);
+    }
+    .phase-pill.danger {
+      background: var(--crimson-soft);
+      border-color: var(--border-crimson);
+      color: #fda4af;
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      background: #020409;
+      overflow: hidden;
+    }
+    #dockCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* MISSION OVERLAY MODAL (START / SUCCESS / FAILURE) */
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      background: rgba(2, 4, 10, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.25s ease;
+    }
+    .stage-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .briefing-card {
+      max-width: 490px;
+      width: 100%;
+      background: rgba(9, 15, 28, 0.96);
+      border: 1px solid var(--border-amber);
+      border-radius: 14px;
+      padding: 20px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .briefing-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+    .briefing-title {
+      font-family: var(--font-head);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .briefing-copy {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+    .briefing-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      font-family: var(--font-mono);
+    }
+    .b-stat {
+      background: rgba(3, 6, 12, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 6px;
+    }
+    .b-stat .l { font-size: 0.56rem; color: var(--text-muted); text-transform: uppercase; }
+    .b-stat .v { font-size: 0.84rem; font-weight: 700; color: var(--cyan); margin-top: 2px; }
+
+    .briefing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .btn-primary {
+      padding: 11px 20px;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 166, 35, 0.85);
+      background: linear-gradient(135deg, #f5a623, #d97706);
+      color: #03060c;
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 166, 35, 0.35);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-secondary {
+      padding: 11px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border-cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn-secondary:hover { background: rgba(56, 189, 248, 0.25); }
+
+    /* INTERACTIVE FLIGHT CONTROLS DECK (OUTSIDE CANVAS, TOUCH & MOUSE READY) */
+    .flight-deck {
+      padding: 11px 12px;
+      border-top: 1px solid var(--border);
+      background: rgba(4, 8, 15, 0.88);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .thruster-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cluster-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.59rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .rcs-btn {
+      flex: 1;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(22, 34, 58, 0.92), rgba(10, 16, 30, 0.96));
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.08s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      touch-action: manipulation;
+    }
+    .rcs-btn small {
+      font-size: 0.56rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+    .rcs-btn:hover { border-color: var(--cyan); }
+    .rcs-btn.firing {
+      transform: translateY(1px) scale(0.98);
+      border-color: var(--amber);
+      background: linear-gradient(180deg, rgba(245, 166, 35, 0.34), rgba(180, 83, 9, 0.3));
+      color: #fde68a;
+      box-shadow: 0 0 16px rgba(245, 166, 35, 0.45);
+    }
+
+    .rcs-btn.retro {
+      border-color: rgba(245, 166, 35, 0.65);
+      background: linear-gradient(180deg, rgba(245, 166, 35, 0.22), rgba(120, 53, 15, 0.32));
+      color: var(--amber);
+    }
+    .rcs-btn.retro.ready {
+      animation: retroGlow 1.1s infinite;
+    }
+    @keyframes retroGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(245, 166, 35, 0); }
+      50% { box-shadow: 0 0 22px rgba(245, 166, 35, 0.65); }
+    }
+
+    /* MINI XY TRANSLATION D-PAD */
+    .xy-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 38px);
+      grid-template-rows: repeat(3, 34px);
+      gap: 4px;
+      justify-content: center;
+    }
+    .pad-btn {
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(20, 32, 54, 0.9), rgba(9, 15, 28, 0.95));
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+    .pad-btn:hover { border-color: var(--cyan); }
+    .pad-btn.firing {
+      background: rgba(56, 189, 248, 0.28);
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+    .pad-center {
+      border-radius: 7px;
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--text-muted);
+    }
+
+    /* RIGHT TELEMETRY CHARTS */
+    .tele-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .tele-cell {
+      background: rgba(3, 6, 12, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 8px;
+    }
+    .tele-cell .l {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .tele-cell .v {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+    .tele-cell .s {
+      font-family: var(--font-mono);
+      font-size: 0.59rem;
+      color: var(--text-dim);
+    }
+
+    .chart-box {
+      background: rgba(3, 6, 12, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      color: var(--text-dim);
+      margin-bottom: 5px;
+    }
+    .chart-canvas {
+      width: 100%;
+      height: 86px;
+      display: block;
+    }
+
+    @media (max-width: 1280px) {
+      .cockpit-grid {
+        grid-template-columns: 290px minmax(0, 1fr);
+      }
+      .right-col {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .cockpit-grid { grid-template-columns: 1fr; }
+      .right-col { grid-template-columns: 1fr; }
+      .stage-wrap { height: 400px; }
+      .flight-deck { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- TOP MISSION BAR -->
+    <header class="panel header-bar">
+      <div class="brand">
+        <div class="emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" stroke-dasharray="3 2" />
+            <circle cx="12" cy="12" r="3.5" stroke="#38bdf8" />
+            <line x1="12" y1="3" x2="12" y2="8.5" />
+            <line x1="12" y1="15.5" x2="12" y2="21" />
+            <line x1="3" y1="12" x2="8.5" y2="12" />
+            <line x1="15.5" y1="12" x2="21" y2="12" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ENDURANCE <span>//</span> MODULE 04: THE DOCKING MANEUVER</div>
+          <div class="brand-sub">
+            "NO TIME FOR CAUTION" • TARGET <b>67–68 RPM</b> (<b>7.07 rad/s</b>) • <b>a_c = ω²r</b> vs. HUMAN G-LOC
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="seg-bar" role="group" aria-label="Flight Control Mode">
+          <button class="seg-btn active" data-assist="assisted">PILOT ASSIST</button>
+          <button class="seg-btn" data-assist="manual">FULL MANUAL</button>
+          <button class="seg-btn" data-assist="tars">TARS AUTO-DOCK</button>
+        </div>
+        <button class="hud-btn" id="btnAudio">AUDIO: OFF</button>
+        <button class="hud-btn" id="btnRestart">RESTART</button>
+        <a class="hud-btn" href="./index.html">← MISSION HUB</a>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN WORKSPACE -->
+    <main class="cockpit-grid">
+      <!-- LEFT COLUMN: TARS RADIO, ALIGNMENT CHECKS & BIO G-FORCE -->
+      <aside class="col-stack">
+        <!-- TARS / CASE RADIO FEED -->
+        <section class="panel card">
+          <div class="card-title">
+            <span>Flight Intercom</span>
+            <span class="tag" id="missionTimer">T+00.0 s</span>
+          </div>
+          <div class="radio-box">
+            <div class="radio-speaker" id="radioSpeaker">CASE // TELEMETRY</div>
+            <div class="radio-line" id="radioLine">"Endurance rotation is 67, 68 RPM. Cooper, what are you doing?"</div>
+          </div>
+        </section>
+
+        <!-- DOCKING INTERLOCK CRITERIA -->
+        <section class="panel card">
+          <div class="card-title">
+            <span>Docking Collar Interlocks</span>
+            <span class="tag" id="interlockCount">0 / 4 LOCKED</span>
+          </div>
+          <div class="lock-grid">
+            <div class="lock-cell" id="lockSpin">
+              <span class="l">1. Spin Match (ΔRPM)</span>
+              <span class="v" id="valDeltaRpm">-67.5 RPM</span>
+            </div>
+            <div class="lock-cell" id="lockPhase">
+              <span class="l">2. Port Phase (Δθ)</span>
+              <span class="v" id="valDeltaPhase">180°</span>
+            </div>
+            <div class="lock-cell" id="lockXY">
+              <span class="l">3. Axis Offset (Δr)</span>
+              <span class="v" id="valDeltaXY">2.40 m</span>
+            </div>
+            <div class="lock-cell" id="lockZ">
+              <span class="l">4. Range (Z / v_z)</span>
+              <span class="v" id="valRangeZ">42.0 m</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CREW BIOMETRICS & G-LOC -->
+        <section class="panel card">
+          <div class="card-title">
+            <span>Centripetal G-Force &amp; G-LOC</span>
+            <span class="tag" id="gZoneTag">1.0 G NOMINAL</span>
+          </div>
+
+          <div class="meter-group">
+            <div class="meter-head">
+              <span>Cooper Consciousness</span>
+              <b id="valCooperC">100% (ALERT)</b>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="barCooperC" style="width:100%;background:#10b981"></div>
+            </div>
+          </div>
+
+          <div class="meter-group">
+            <div class="meter-head">
+              <span>Dr. Brand Consciousness</span>
+              <b id="valBrandC">100% (ALERT)</b>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="barBrandC" style="width:100%;background:#38bdf8"></div>
+            </div>
+          </div>
+
+          <div class="meter-group">
+            <div class="meter-head">
+              <span>Mann's Planet Altitude</span>
+              <b id="valAltBar">68.0 km (SAFE)</b>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="barAlt" style="width:85%;background:#38bdf8"></div>
+            </div>
+          </div>
+
+          <div class="meter-group">
+            <div class="meter-head">
+              <span>Ranger RCS Propellant</span>
+              <b id="valFuelBar">100%</b>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="barFuel" style="width:100%;background:#f5a623"></div>
+            </div>
+          </div>
+
+          <div class="eq-box">
+            <span class="hl">a_c = ω² · r_eff</span> &nbsp;|&nbsp; <span class="cy">r_eff = √(r_seat² + Δr²)</span><br/>
+            At <b>67.5 RPM</b> (ω = 7.07 rad/s), a 1.45 m seat offset yields <b>7.39 G</b>. Off-axis drift Δr increases r_eff and accelerates G-LOC blackout!
+          </div>
+        </section>
+      </aside>
+
+      <!-- CENTER COLUMN: FIRST-PERSON DOCKING CANVAS + THRUSTER DECK -->
+      <section class="panel viewport-panel">
+        <div class="vp-topbar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="phase-pill" id="phasePill">PHASE 1: SPIN MATCH &amp; APPROACH</span>
+            <span style="color:var(--text-dim)" id="objectiveHint">Hold [E / SPIN CW] to match 67.5 RPM, align reticle, then close range [SPACE]</span>
+          </div>
+          <span style="color:var(--cyan)" id="vpCameraFrame">FRAME: RANGER-2 COCKPIT</span>
+        </div>
+
+        <div class="stage-wrap" id="stageWrap">
+          <canvas id="dockCanvas"></canvas>
+
+          <!-- START / OUTCOME BRIEFING OVERLAY -->
+          <div class="stage-overlay" id="stageOverlay">
+            <div class="briefing-card">
+              <div class="briefing-eyebrow" id="ovEyebrow">MANN'S PLANET STRATOSPHERE // 68.0 KM</div>
+              <h1 class="briefing-title" id="ovTitle">"NO TIME FOR CAUTION"</h1>
+              <p class="briefing-copy" id="ovCopy">
+                Airlock #5 has detonated, sending <strong>Endurance</strong> into a violent <strong>67.5 RPM</strong> flat spin while plunging into Mann's Planet's atmosphere.<br/><br/>
+                <strong>1.</strong> Hold <strong>SPIN CW (E / →)</strong> to match Endurance's 67.5 RPM until the docking ring freezes in your reticle.<br/>
+                <strong>2.</strong> Center the collar with <strong>WASD</strong> (or D-Pad) to keep centripetal G-force below blackout.<br/>
+                <strong>3.</strong> Hold <strong>APPROACH (SPACE / ↑)</strong> to dock, then fire <strong>FULL RETRO-BURN</strong> to arrest the spin and pull up!
+              </p>
+
+              <div class="briefing-stats" id="ovStats">
+                <div class="b-stat"><div class="l">Target Spin</div><div class="v" id="ovS1">67.5 RPM</div></div>
+                <div class="b-stat"><div class="l">Peak Centripetal</div><div class="v" id="ovS2">7.4–9.2 G</div></div>
+                <div class="b-stat"><div class="l">Burn-Up Deck</div><div class="v" id="ovS3">12.0 km</div></div>
+              </div>
+
+              <div class="briefing-actions">
+                <button class="btn-primary" id="btnStartManual">ENGAGE MANUAL DOCKING</button>
+                <button class="btn-secondary" id="btnStartTars">WATCH TARS AUTO-DOCK</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLAYABLE THRUSTER FLIGHT DECK (OUTSIDE CANVAS) -->
+        <div class="flight-deck">
+          <!-- ROLL THRUSTERS -->
+          <div class="thruster-cluster">
+            <div class="cluster-lbl">Roll Angular Momentum (ω_R)</div>
+            <div class="btn-row">
+              <button class="rcs-btn" id="btnSpinCCW" data-ctrl="ccw">
+                <span>↺ SPIN CCW</span>
+                <small>[Q / ←] Brake</small>
+              </button>
+              <button class="rcs-btn" id="btnSpinCW" data-ctrl="cw">
+                <span>↻ SPIN CW</span>
+                <small>[E / →] Match 67.5</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- LATERAL XY TRANSLATION PAD -->
+          <div class="thruster-cluster">
+            <div class="cluster-lbl">Collar Align (WASD)</div>
+            <div class="xy-pad">
+              <div></div>
+              <button class="pad-btn" id="btnUp" data-ctrl="up">▲</button>
+              <div></div>
+              <button class="pad-btn" id="btnLeft" data-ctrl="left">◀</button>
+              <div class="pad-center">RCS</div>
+              <button class="pad-btn" id="btnRight" data-ctrl="right">▶</button>
+              <div></div>
+              <button class="pad-btn" id="btnDown" data-ctrl="down">▼</button>
+              <div></div>
+            </div>
+          </div>
+
+          <!-- AXIAL Z APPROACH & RETRO BURN -->
+          <div class="thruster-cluster">
+            <div class="cluster-lbl" id="axialLabel">Docking Approach / Retro Burn</div>
+            <div class="btn-row">
+              <button class="rcs-btn" id="btnBack" data-ctrl="back">
+                <span>▼ BACK OFF</span>
+                <small>[↓ / X] Slow v_z</small>
+              </button>
+              <button class="rcs-btn retro" id="btnFwd" data-ctrl="fwd">
+                <span id="btnFwdText">▲ APPROACH</span>
+                <small id="btnFwdSub">[SPACE / ↑] Close Z</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: LIVE KINEMATICS & REAL-TIME CHARTS -->
+      <aside class="col-stack right-col">
+        <!-- DIGITAL ROTATIONAL KINEMATICS -->
+        <section class="panel card">
+          <div class="card-title">
+            <span>Rotational Kinematics</span>
+            <span class="tag">LIVE TELEMETRY</span>
+          </div>
+          <div class="tele-grid">
+            <div class="tele-cell">
+              <div class="l">Endurance Spin</div>
+              <div class="v" style="color:var(--amber)" id="tEndRpm">67.50 RPM</div>
+              <div class="s" id="tEndOmega">7.07 rad/s</div>
+            </div>
+            <div class="tele-cell">
+              <div class="l">Ranger-2 Spin</div>
+              <div class="v" style="color:var(--cyan)" id="tRngRpm">0.00 RPM</div>
+              <div class="s" id="tRngOmega">0.00 rad/s</div>
+            </div>
+            <div class="tele-cell">
+              <div class="l">Net Pilot G-Load</div>
+              <div class="v" id="tPilotG">0.00 G</div>
+              <div class="s" id="tReff">r_eff = 1.45 m</div>
+            </div>
+            <div class="tele-cell">
+              <div class="l">Ring Rim G (32m)</div>
+              <div class="v" style="color:var(--crimson)" id="tRimG">163.0 G</div>
+              <div class="s">Endurance outer hull</div>
+            </div>
+            <div class="tele-cell">
+              <div class="l">Descent Rate</div>
+              <div class="v" id="tSinkRate">-420 m/s</div>
+              <div class="s" id="tDynPress">q = 0.4 kPa</div>
+            </div>
+            <div class="tele-cell">
+              <div class="l">Angular Mom. L</div>
+              <div class="v" id="tAngMom">1.48e8</div>
+              <div class="s">kg·m²/s (System)</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SYNCED LIVE GRAPHS -->
+        <section class="panel card">
+          <div class="card-title">
+            <span>Real-Time Telemetry Traces</span>
+            <span class="tag">LAST 25 SEC</span>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-head">
+              <span>Spin Rate: Ranger vs. Endurance</span>
+              <span style="color:var(--amber)">Target ~67.5 RPM</span>
+            </div>
+            <canvas class="chart-canvas" id="chartSpin"></canvas>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-head">
+              <span>Pilot Centripetal G-Load vs. G-LOC</span>
+              <span style="color:var(--crimson)">6.5G Grey • 8.5G Blackout</span>
+            </div>
+            <canvas class="chart-canvas" id="chartG"></canvas>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-head">
+              <span>Stratospheric Altitude (km)</span>
+              <span style="color:var(--crimson)">12 km Burn-Up Deck</span>
+            </div>
+            <canvas class="chart-canvas" id="chartAlt"></canvas>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // 1. PHYSICAL CONSTANTS (ENDURANCE + RANGER-2 + MANN'S PLANET)
+      // =========================================================================
+      const G0 = 9.80665;                  // Standard gravity (m/s^2)
+      const RPM_TO_RAD = (2 * Math.PI) / 60;
+      const RAD_TO_RPM = 60 / (2 * Math.PI);
+
+      const ENDURANCE_RADIUS = 32.0;       // 64 m outer diameter ring
+      const I_ENDURANCE = 2.10e7;          // kg*m^2 approximate moment of inertia
+      const I_RANGER = 6.50e5;             // kg*m^2 Ranger-2 roll inertia
+      const R_SEAT_BASE = 1.45;            // Pilot head/heart offset from Ranger docking axis (m)
+      const G_MANN = 7.85;                 // Mann's Planet surface gravity (~0.80 g)
+      const ALT_START_KM = 68.0;           // Starting upper-atmosphere altitude (km)
+      const ALT_BURNUP_KM = 12.0;          // Catastrophic atmospheric breakup deck (km)
+      const ALT_SAFE_KM = 50.0;            // Safe recovery climb milestone after docking
+
+      // Docking Capture Tolerances
+      const TOL_RPM = 1.85;                // Within ±1.85 RPM
+      const TOL_PHASE_DEG = 14.0;          // Within ±14° docking collar port alignment
+      const TOL_XY_M = 1.15;               // Within 1.15 m radial collar center
+      const TOL_VZ = 4.2;                  // Safe docking contact velocity (m/s)
+
+      // Starfield in inertial space (projected onto rotating dome around cockpit!)
+      const STARS = Array.from({ length: 240 }, (_, i) => {
+        const s1 = Math.sin(i * 12.9898 + 0.5) * 43758.5453;
+        const r1 = s1 - Math.floor(s1);
+        const s2 = Math.sin(i * 78.233 + 1.7) * 24634.6345;
+        const r2 = s2 - Math.floor(s2);
+        const s3 = Math.sin(i * 39.425 + 3.1) * 19531.1234;
+        const r3 = s3 - Math.floor(s3);
+        return {
+          ang: r1 * Math.PI * 2,
+          rad: Math.sqrt(r2) * 1.38,       // radial distance from center in viewport units
+          size: 0.6 + r3 * 1.6,
+          alpha: 0.25 + r1 * 0.72
+        };
+      });
+
+      // Debris sparks streaming from blown Airlock #5 on Endurance
+      const SPARKS = Array.from({ length: 22 }, (_, i) => ({
+        phase: (i / 22),
+        speed: 0.7 + (i % 5) * 0.22,
+        spread: ((i % 7) - 3) * 0.08
+      }));
+
+      // =========================================================================
+      // 2. SIMULATION STATE
+      // =========================================================================
+      const ctrl = {
+        cw: false, ccw: false,
+        up: false, down: false, left: false, right: false,
+        fwd: false, back: false
+      };
+
+      const state = {
+        status: 'ready',        // 'ready' | 'approach' | 'retro' | 'victory' | 'failed'
+        assistMode: 'assisted', // 'assisted' | 'manual' | 'tars'
+        failReason: '',
+
+        // Time
+        t: 0,
+        lastMs: performance.now(),
+
+        // Endurance Kinematics
+        omegaE: 67.5 * RPM_TO_RAD,
+        thetaE: 0.6,
+
+        // Ranger-2 Kinematics
+        omegaR: 0.0,
+        thetaR: 0.0,
+        dx: 2.35,               // Lateral offset from Endurance spin axis (m)
+        dy: -1.65,
+        vx: 0.22,
+        vy: -0.15,
+        z: 42.0,                // Axial range to docking collar (m)
+        vz: 0.0,                // Closing speed (+ = closing toward collar)
+
+        // Orbit & Stratospheric Decay
+        altKm: ALT_START_KM,
+        vAltMs: -280.0,         // Vertical speed (m/s, negative = falling)
+        retroProgress: 0.0,     // 0..100% spin arrest & orbital pull-up
+
+        // Biometrics & Resources
+        pilotG: 0.0,
+        peakG: 0.0,
+        reEff: R_SEAT_BASE,
+        cooperC: 100.0,
+        brandC: 100.0,
+        fuel: 100.0,
+
+        // Effects & Radio
+        shake: 0.0,
+        dockFlash: 0.0,
+        lastRadioMilestone: -1,
+        history: []             // Ring buffer of last ~250 telemetry samples
+      };
+
+      function setRadio(speaker, line) {
+        document.getElementById('radioSpeaker').textContent = speaker;
+        document.getElementById('radioLine').textContent = line;
+      }
+
+      function resetMission(autoStartMode = null) {
+        if (autoStartMode) {
+          state.assistMode = autoStartMode;
+          document.querySelectorAll('[data-assist]').forEach(b =>
+            b.classList.toggle('active', b.dataset.assist === autoStartMode)
+          );
+        }
+
+        state.t = 0;
+        state.omegaE = 67.5 * RPM_TO_RAD;
+        state.thetaE = 0.85;
+        state.omegaR = 0.0;
+        state.thetaR = 0.0;
+        state.dx = 2.2;
+        state.dy = -1.5;
+        state.vx = 0.18;
+        state.vy = -0.12;
+        state.z = 42.0;
+        state.vz = 0.0;
+        state.altKm = ALT_START_KM;
+        state.vAltMs = -290.0;
+        state.retroProgress = 0.0;
+        state.pilotG = 0.0;
+        state.peakG = 0.0;
+        state.reEff = R_SEAT_BASE;
+        state.cooperC = 100.0;
+        state.brandC = 100.0;
+        state.fuel = 100.0;
+        state.shake = 0.0;
+        state.dockFlash = 0.0;
+        state.lastRadioMilestone = -1;
+        state.history = [];
+
+        Object.keys(ctrl).forEach(k => { ctrl[k] = false; });
+        document.querySelectorAll('.rcs-btn, .pad-btn').forEach(b => b.classList.remove('firing'));
+
+        const btnFwdText = document.getElementById('btnFwdText');
+        const btnFwdSub = document.getElementById('btnFwdSub');
+        const btnFwd = document.getElementById('btnFwd');
+        btnFwdText.textContent = '▲ APPROACH';
+        btnFwdSub.textContent = '[SPACE / ↑] Close Z';
+        btnFwd.classList.remove('ready');
+        document.getElementById('axialLabel').textContent = 'Docking Approach / Retro Burn';
+
+        if (autoStartMode) {
+          state.status = 'approach';
+          document.getElementById('stageOverlay').classList.add('hidden');
+          setRadio('COOPER // RANGER-2', '"CASE, if I black out, you take the stick. TARS, get ready to engage the docking mechanism."');
+        } else {
+          state.status = 'ready';
+          showOverlay(
+            "MANN'S PLANET STRATOSPHERE // 68.0 KM",
+            '"NO TIME FOR CAUTION"',
+            `Airlock #5 has detonated, sending <strong>Endurance</strong> into a violent <strong>67.5 RPM</strong> flat spin while plunging into Mann's Planet's atmosphere.<br/><br/>
+             <strong>1.</strong> Hold <strong>SPIN CW (E / →)</strong> to match Endurance's 67.5 RPM until the docking ring freezes in your reticle.<br/>
+             <strong>2.</strong> Center the collar with <strong>WASD</strong> (or D-Pad) to minimize centripetal G-force.<br/>
+             <strong>3.</strong> Hold <strong>APPROACH (SPACE / ↑)</strong> to lock latches, then fire <strong>FULL RETRO-BURN</strong> to pull out of the stratosphere!`,
+            '67.5 RPM', '7.4–9.2 G', '12.0 km'
+          );
+          setRadio('CASE // TELEMETRY', '"Endurance rotation is 67, 68 RPM. Cooper, what are you doing?"');
+        }
+        updatePhaseUI();
+      }
+
+      function showOverlay(eyebrow, title, copyHtml, s1, s2, s3) {
+        document.getElementById('ovEyebrow').textContent = eyebrow;
+        document.getElementById('ovTitle').textContent = title;
+        document.getElementById('ovCopy').innerHTML = copyHtml;
+        document.getElementById('ovS1').textContent = s1;
+        document.getElementById('ovS2').textContent = s2;
+        document.getElementById('ovS3').textContent = s3;
+        document.getElementById('stageOverlay').classList.remove('hidden');
+      }
+
+      function updatePhaseUI() {
+        const pill = document.getElementById('phasePill');
+        const hint = document.getElementById('objectiveHint');
+        if (state.status === 'approach' || state.status === 'ready') {
+          pill.className = 'phase-pill';
+          pill.textContent = 'PHASE 1: SPIN MATCH & APPROACH';
+          hint.textContent = state.assistMode === 'tars'
+            ? 'TARS Autopilot active: matching 67.5 RPM, zeroing collar phase, and closing range...'
+            : 'Hold [E / SPIN CW] to match 67.5 RPM, center collar [WASD], close range [SPACE]';
+        } else if (state.status === 'retro') {
+          pill.className = 'phase-pill docked';
+          pill.textContent = 'LOCKED! PHASE 2: RETRO-BURN & PULL UP';
+          hint.textContent = 'HOLD [SPACE / RETRO BURN] TO ARREST SPIN & PULL OUT OF STRATOSPHERE!';
+        } else if (state.status === 'victory') {
+          pill.className = 'phase-pill docked';
+          pill.textContent = 'ENDURANCE STABILIZED // ORBIT RECOVERED';
+          hint.textContent = 'Spin arrested and altitude rising above stratosphere.';
+        } else {
+          pill.className = 'phase-pill danger';
+          pill.textContent = 'MISSION FAILED // LOSS OF VEHICLE';
+          hint.textContent = state.failReason;
+        }
+      }
+
+      // =========================================================================
+      // 3. PROCEDURAL WEB AUDIO ENGINE (ORGAN TENSION + RCS + LATCH CLUNK)
+      // =========================================================================
+      let audioCtx = null, masterGain = null, organFilter = null;
+      let rcsGain = null, audioOn = false;
+      let arpTimer = null, arpStep = 0;
+      const ARP_NOTES = [220.0, 261.63, 329.63, 392.0, 329.63, 261.63, 246.94, 329.63]; // Urgent A-minor organ pulse
+
+      function playLatchClunk() {
+        if (!audioOn || !audioCtx || !masterGain) return;
+        try {
+          const now = audioCtx.currentTime;
+          // Heavy metallic docking clamp impact
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(38, now + 0.22);
+          g.gain.setValueAtTime(0.55, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(g); g.connect(masterGain);
+          osc.start(now); osc.stop(now + 0.30);
+
+          // High hydraulic lock confirmation ping
+          const ping = audioCtx.createOscillator();
+          const pg = audioCtx.createGain();
+          ping.type = 'sine';
+          ping.frequency.setValueAtTime(880, now + 0.08);
+          ping.frequency.setValueAtTime(1318.5, now + 0.18);
+          pg.gain.setValueAtTime(0.16, now + 0.08);
+          pg.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          ping.connect(pg); pg.connect(masterGain);
+          ping.start(now + 0.08); ping.stop(now + 0.48);
+        } catch (err) {
+          console.warn('Audio clunk skipped:', err);
+        }
+      }
+
+      function triggerOrganPulse() {
+        if (!audioOn || !audioCtx || !organFilter) return;
+        if (state.status !== 'approach' && state.status !== 'retro') return;
+        try {
+          const now = audioCtx.currentTime;
+          const freq = ARP_NOTES[arpStep % ARP_NOTES.length];
+          arpStep++;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.value = freq * (state.status === 'retro' ? 1.5 : 1.0);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.055, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+          osc.connect(g);
+          g.connect(organFilter);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } catch (err) {
+          // Ignore audio race
+        }
+      }
+
+      function toggleAudio() {
+        const btn = document.getElementById('btnAudio');
+        try {
+          if (!audioOn) {
+            if (!audioCtx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              audioCtx = new AC();
+              masterGain = audioCtx.createGain();
+              masterGain.gain.value = 0.0001;
+              masterGain.connect(audioCtx.destination);
+
+              organFilter = audioCtx.createBiquadFilter();
+              organFilter.type = 'lowpass';
+              organFilter.frequency.value = 340;
+              organFilter.Q.value = 1.6;
+              organFilter.connect(masterGain);
+
+              // Deep sub-organ pedal drone
+              [55.0, 110.0, 164.81].forEach((f, idx) => {
+                const o = audioCtx.createOscillator();
+                o.type = idx === 0 ? 'sine' : 'triangle';
+                o.frequency.value = f;
+                const g = audioCtx.createGain();
+                g.gain.value = idx === 0 ? 0.22 : 0.07;
+                o.connect(g); g.connect(organFilter);
+                o.start();
+              });
+
+              // Filtered white-noise generator for RCS thruster bursts
+              const bufSize = audioCtx.sampleRate * 2;
+              const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+              const data = noiseBuf.getChannelData(0);
+              for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+              const noise = audioCtx.createBufferSource();
+              noise.buffer = noiseBuf;
+              noise.loop = true;
+              const bp = audioCtx.createBiquadFilter();
+              bp.type = 'bandpass';
+              bp.frequency.value = 920;
+              bp.Q.value = 0.8;
+              rcsGain = audioCtx.createGain();
+              rcsGain.gain.value = 0.0;
+              noise.connect(bp); bp.connect(rcsGain); rcsGain.connect(masterGain);
+              noise.start();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            masterGain.gain.setTargetAtTime(0.28, audioCtx.currentTime, 0.25);
+            audioOn = true;
+            btn.textContent = 'AUDIO: ON';
+            btn.classList.add('active');
+            if (!arpTimer) arpTimer = setInterval(triggerOrganPulse, 190);
+          } else {
+            if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+            audioOn = false;
+            btn.textContent = 'AUDIO: OFF';
+            btn.classList.remove('active');
+          }
+        } catch (err) {
+          console.warn('Web Audio unavailable:', err);
+        }
+      }
+
+      // =========================================================================
+      // 4. PHYSICS & KINEMATICS STEP (INCLUDING TARS AUTOPILOT)
+      // =========================================================================
+      function normalizeAngle(a) {
+        let r = ((a + Math.PI) % (2 * Math.PI));
+        if (r < 0) r += 2 * Math.PI;
+        return r - Math.PI;
+      }
+
+      function computeTarsCommands() {
+        // Reset synthetic controls
+        Object.keys(ctrl).forEach(k => { ctrl[k] = false; });
+
+        if (state.status === 'approach') {
+          const dPhase = normalizeAngle(state.thetaE - state.thetaR);
+          const dPhaseDeg = Math.abs(dPhase * 180 / Math.PI);
+          const rpmE = state.omegaE * RAD_TO_RPM;
+          const rpmR = state.omegaR * RAD_TO_RPM;
+          const spinDiff = Math.abs(rpmE - rpmR);
+          const dXY = Math.hypot(state.dx, state.dy);
+
+          // Target slightly above or below Endurance spin to smoothly zero docking port phase
+          const leadCap = state.z > 4.0 ? 4.2 : 2.2;
+          const phaseLeadRpm = Math.max(-leadCap, Math.min(leadCap, (dPhase * 180 / Math.PI) * 0.09));
+          const targetRpm = rpmE + (spinDiff < 6.0 ? phaseLeadRpm : 0);
+
+          if (rpmR < targetRpm - 0.16) ctrl.cw = true;
+          else if (rpmR > targetRpm + 0.16) ctrl.ccw = true;
+
+          // Center XY collar with PD damping
+          if (state.dx + state.vx * 1.1 > 0.10) ctrl.left = true;
+          else if (state.dx + state.vx * 1.1 < -0.10) ctrl.right = true;
+          if (state.dy + state.vy * 1.1 > 0.10) ctrl.down = true;
+          else if (state.dy + state.vy * 1.1 < -0.10) ctrl.up = true;
+
+          // Hold standoff at ~4.5m until spin, phase & XY are aligned, then close cleanly
+          const readyForCapture = spinDiff < 1.5 && dPhaseDeg < 11.0 && dXY < 0.85;
+          let desiredVz = 0.0;
+          if (readyForCapture) {
+            desiredVz = Math.min(3.4, Math.max(1.6, state.z * 0.55));
+          } else if (state.z > 5.0) {
+            desiredVz = spinDiff < 8.0 ? Math.min(5.5, (state.z - 4.5) * 0.45) : 2.4;
+          } else {
+            desiredVz = (state.z - 4.5) * 0.6;
+          }
+
+          if (state.vz < desiredVz - 0.22) ctrl.fwd = true;
+          else if (state.vz > desiredVz + 0.30) ctrl.back = true;
+        } else if (state.status === 'retro') {
+          ctrl.fwd = true; // Full retro-burn & pull-up!
+        }
+
+        // Reflect TARS thruster commands visually on the flight deck buttons
+        Object.keys(btnByCtrl).forEach(k => {
+          const el = document.getElementById(btnByCtrl[k]);
+          if (el) el.classList.toggle('firing', ctrl[k]);
+        });
+      }
+
+      function stepPhysics(dt) {
+        if (state.status !== 'approach' && state.status !== 'retro') return;
+
+        state.t += dt;
+        if (state.assistMode === 'tars') computeTarsCommands();
+
+        // Atmospheric density profile (exponential stratosphere of Mann's Planet)
+        const rhoAtm = 1.25 * Math.exp(-Math.max(0, state.altKm) / 9.2);
+        const speedMs = Math.abs(state.vAltMs);
+        const dynPressKpa = 0.5 * rhoAtm * speedMs * speedMs * 0.001;
+
+        let anyThrusterFiring = false;
+        let linAccelMs2 = 0.0;
+
+        if (state.status === 'approach') {
+          // Endurance slight wobble/drag torque from stratosphere
+          const dragAlphaE = -0.006 * rhoAtm * state.omegaE;
+          state.omegaE = Math.max(64.0 * RPM_TO_RAD, state.omegaE + dragAlphaE * dt);
+          state.thetaE += state.omegaE * dt;
+
+          // Ranger Roll RCS thrusters (angular acceleration ~ 1.48 rad/s^2 -> ~14.1 RPM/s)
+          const alphaRoll = 1.48;
+          if (state.fuel > 0) {
+            if (ctrl.cw) {
+              state.omegaR += alphaRoll * dt;
+              state.fuel = Math.max(0, state.fuel - 1.15 * dt);
+              anyThrusterFiring = true;
+            }
+            if (ctrl.ccw) {
+              state.omegaR -= alphaRoll * dt;
+              state.fuel = Math.max(0, state.fuel - 1.15 * dt);
+              anyThrusterFiring = true;
+            }
+          }
+          state.omegaR = Math.max(-10 * RPM_TO_RAD, Math.min(82 * RPM_TO_RAD, state.omegaR));
+          state.thetaR += state.omegaR * dt;
+
+          // Subtle aerodynamic buffeting & nutation wobble on XY alignment
+          const buffet = 0.14 + dynPressKpa * 0.08;
+          state.vx += Math.sin(state.t * 3.1) * buffet * dt;
+          state.vy += Math.cos(state.t * 2.7) * buffet * dt;
+
+          // XY Translation RCS thrusters
+          const aXY = 3.2;
+          if (state.fuel > 0) {
+            if (ctrl.left)  { state.vx -= aXY * dt; state.fuel = Math.max(0, state.fuel - 0.55 * dt); anyThrusterFiring = true; linAccelMs2 += aXY; }
+            if (ctrl.right) { state.vx += aXY * dt; state.fuel = Math.max(0, state.fuel - 0.55 * dt); anyThrusterFiring = true; linAccelMs2 += aXY; }
+            if (ctrl.up)    { state.vy += aXY * dt; state.fuel = Math.max(0, state.fuel - 0.55 * dt); anyThrusterFiring = true; linAccelMs2 += aXY; }
+            if (ctrl.down)  { state.vy -= aXY * dt; state.fuel = Math.max(0, state.fuel - 0.55 * dt); anyThrusterFiring = true; linAccelMs2 += aXY; }
+          }
+
+          // Pilot Assist mode provides gentle attitude/lateral damping (SAS)
+          if (state.assistMode === 'assisted') {
+            state.vx *= Math.exp(-1.15 * dt);
+            state.vy *= Math.exp(-1.15 * dt);
+            // Gentle magnetic phase guidance when very close to spin match & range < 12m
+            const dRpm = Math.abs((state.omegaE - state.omegaR) * RAD_TO_RPM);
+            if (dRpm < 1.6 && state.z < 12.0 && !ctrl.cw && !ctrl.ccw) {
+              const dPh = normalizeAngle(state.thetaE - state.thetaR);
+              state.thetaR += dPh * Math.min(1, dt * 1.4);
+            }
+          }
+
+          state.dx = Math.max(-8.0, Math.min(8.0, state.dx + state.vx * dt));
+          state.dy = Math.max(-8.0, Math.min(8.0, state.dy + state.vy * dt));
+
+          // Axial Z Approach / Back-off Thrusters
+          const aZ = 5.4;
+          if (state.fuel > 0) {
+            if (ctrl.fwd)  { state.vz += aZ * dt; state.fuel = Math.max(0, state.fuel - 0.75 * dt); anyThrusterFiring = true; linAccelMs2 += aZ; }
+            if (ctrl.back) { state.vz -= aZ * dt; state.fuel = Math.max(0, state.fuel - 0.75 * dt); anyThrusterFiring = true; linAccelMs2 += aZ; }
+          }
+          if (state.assistMode === 'assisted' && !ctrl.fwd && !ctrl.back) {
+            state.vz *= Math.exp(-0.55 * dt);
+          }
+          state.vz = Math.max(-8.0, Math.min(14.0, state.vz));
+          state.z = Math.max(0.0, Math.min(60.0, state.z - state.vz * dt));
+
+          // Stratospheric Fall (Gravity + atmospheric drag)
+          const dragDecel = 0.00055 * rhoAtm * state.vAltMs * Math.abs(state.vAltMs);
+          state.vAltMs += (-G_MANN * 2.6 - dragDecel) * dt;
+          state.altKm += (state.vAltMs * dt) / 1000.0;
+
+          // Check Docking Contact at z <= 0.65m
+          const dRpm = Math.abs((state.omegaE - state.omegaR) * RAD_TO_RPM);
+          const dPhaseDeg = Math.abs(normalizeAngle(state.thetaE - state.thetaR) * 180 / Math.PI);
+          const dXY = Math.hypot(state.dx, state.dy);
+
+          if (state.z <= 0.65) {
+            const spinOk = dRpm <= TOL_RPM;
+            const phaseOk = dPhaseDeg <= TOL_PHASE_DEG;
+            const xyOk = dXY <= TOL_XY_M;
+            const vzOk = Math.abs(state.vz) <= TOL_VZ;
+
+            if (spinOk && phaseOk && xyOk && vzOk) {
+              // === SUCCESSFUL HARD DOCK! ===
+              // Conservation of angular momentum for rigidly coupled Endurance + Ranger:
+              const omegaJoint = (I_ENDURANCE * state.omegaE + I_RANGER * state.omegaR) / (I_ENDURANCE + I_RANGER);
+              state.omegaE = omegaJoint;
+              state.omegaR = omegaJoint;
+              state.thetaR = state.thetaE;
+              state.dx = 0; state.dy = 0; state.vx = 0; state.vy = 0; state.z = 0; state.vz = 0;
+              state.status = 'retro';
+              state.dockFlash = 1.0;
+              state.shake = 1.2;
+              playLatchClunk();
+              setRadio('TARS // AIRLOCK', '"LOCKED! Cooper, we are locked! Firing retro-thrusters on your mark — PULL US OUT OF THE STRATOSPHERE!"');
+
+              const btnFwd = document.getElementById('btnFwd');
+              document.getElementById('btnFwdText').textContent = '🔥 FULL RETRO-BURN';
+              document.getElementById('btnFwdSub').textContent = '[HOLD SPACE] Arrest Spin & Climb!';
+              document.getElementById('axialLabel').textContent = 'EMERGENCY RETRO-THRUSTERS';
+              btnFwd.classList.add('ready');
+              updatePhaseUI();
+            } else {
+              // Violent collar bounce if misaligned!
+              state.z = 2.6;
+              state.vz = -Math.max(2.5, Math.abs(state.vz) * 0.6);
+              state.shake = 1.4;
+              playLatchClunk();
+              const why = !spinOk ? `ΔRPM (${dRpm.toFixed(1)}) too high!` :
+                          !xyOk ? `Collar off-center (${dXY.toFixed(2)}m)!` :
+                          !phaseOk ? `Port phase off by ${dPhaseDeg.toFixed(0)}°!` :
+                          `Closing speed (${state.vz.toFixed(1)} m/s) too fast!`;
+              setRadio('CASE // WARNING', `"COLLAR DEFLECTION! ${why} Re-align before retry!"`);
+            }
+          }
+
+          // Dynamic cinematic radio cues
+          if (state.lastRadioMilestone < 1 && state.omegaR * RAD_TO_RPM > 25) {
+            state.lastRadioMilestone = 1;
+            setRadio('COOPER // RANGER-2', '"Docking! Come on, TARS! Match spin rate—watch that lateral drift!"');
+          } else if (state.lastRadioMilestone < 2 && state.omegaR * RAD_TO_RPM > 55) {
+            state.lastRadioMilestone = 2;
+            setRadio('CASE // TELEMETRY', '"Approaching 65 RPM—centripetal load exceeding 6.8 G! Dr. Brand is losing consciousness!"');
+          } else if (state.lastRadioMilestone < 3 && state.altKm < 32) {
+            state.lastRadioMilestone = 3;
+            setRadio('TARS // WARNING', '"We are hitting the stratosphere! Atmospheric heating critical—dock now, Cooper!"');
+          }
+
+        } else if (state.status === 'retro') {
+          // PHASE 2: DOCKED! Hold SPACE / RETRO-BURN (or CCW) to arrest 67.5 RPM spin & climb out!
+          const firingRetro = (ctrl.fwd || ctrl.ccw) && state.fuel > 0;
+          if (firingRetro) {
+            anyThrusterFiring = true;
+            // Arrest Endurance + Ranger joint spin and generate massive upward lift
+            const decelOmega = 1.15; // rad/s^2 retro spin-down (~6.2 seconds to zero spin)
+            state.omegaE = Math.max(0, state.omegaE - decelOmega * dt);
+            state.omegaR = state.omegaE;
+            state.vAltMs += 195.0 * dt; // Main Ranger engines firing upward!
+            state.fuel = Math.max(0, state.fuel - 2.2 * dt);
+            linAccelMs2 = 22.0; // ~2.2G axial engine burn
+            state.shake = Math.max(state.shake, 0.35);
+          } else {
+            // Still plunging if not firing retro!
+            state.vAltMs -= G_MANN * 2.4 * dt;
+          }
+
+          state.thetaE += state.omegaE * dt;
+          state.thetaR = state.thetaE;
+          state.altKm += (state.vAltMs * dt) / 1000.0;
+
+          // Victory when spin < 4 RPM AND climbing safely (vAltMs > 60 m/s)
+          if (state.omegaE * RAD_TO_RPM < 4.0 && state.vAltMs > 50.0) {
+            state.status = 'victory';
+            updatePhaseUI();
+            setRadio('COOPER // ENDURANCE', '"We did it! Endurance spin arrested—we are pulling out of the stratosphere!"');
+            showOverlay(
+              'MISSION ACCOMPLISHED // ENDURANCE RECOVERED',
+              'DOCKING COMPLETE & ORBIT STABILIZED',
+              `You matched Endurance's <strong>67.5 RPM</strong> death spin, locked the central docking collar, arrested rotational momentum, and pulled out of Mann's Planet's stratosphere with <strong>${state.cooperC.toFixed(0)}%</strong> consciousness remaining!`,
+              `${state.t.toFixed(1)} s`,
+              `${state.peakG.toFixed(2)} G`,
+              `${state.altKm.toFixed(1)} km`
+            );
+            document.getElementById('btnStartManual').textContent = 'FLY MISSION AGAIN';
+            document.getElementById('btnStartTars').textContent = 'WATCH TARS AUTO-DOCK';
+            return;
+          }
+        }
+
+        // === CENTRIPETAL G-FORCE & HUMAN G-LOC PHYSIOLOGY ===
+        const dXY = Math.hypot(state.dx, state.dy);
+        state.reEff = Math.hypot(R_SEAT_BASE, dXY);
+        const aCentripetal = state.omegaR * state.omegaR * state.reEff;
+        state.pilotG = Math.hypot(aCentripetal, linAccelMs2) / G0;
+        if (state.pilotG > state.peakG) state.peakG = state.pilotG;
+
+        // Stoll-curve inspired consciousness reserve
+        // Cooper (trained G-suited pilot): drains above 6.3 G; recovers below 5.6 G
+        if (state.pilotG > 6.3) {
+          const excess = state.pilotG - 6.3;
+          state.cooperC = Math.max(0, state.cooperC - (1.8 + Math.pow(excess, 1.55) * 2.15) * dt);
+        } else if (state.pilotG < 5.6) {
+          state.cooperC = Math.min(100, state.cooperC + 9.0 * dt);
+        }
+
+        // Dr. Brand (lower G-LOC threshold: drains above 4.8 G, passing out mid-maneuver!)
+        if (state.pilotG > 4.8) {
+          const excessB = state.pilotG - 4.8;
+          state.brandC = Math.max(0, state.brandC - (3.5 + Math.pow(excessB, 1.45) * 3.8) * dt);
+        } else if (state.pilotG < 4.2) {
+          state.brandC = Math.min(100, state.brandC + 6.0 * dt);
+        }
+
+        // Check Failure Conditions
+        if (state.cooperC <= 0.01) {
+          state.status = 'failed';
+          state.failReason = `Cooper suffered G-LOC blackout at ${state.pilotG.toFixed(2)} G (r_eff = ${state.reEff.toFixed(2)}m). Keep the collar centered!`;
+          updatePhaseUI();
+          showOverlay(
+            'CREW BIOMETRIC FAILURE // G-LOC BLACKOUT',
+            'GRAVITY-INDUCED LOSS OF CONSCIOUSNESS',
+            `${state.failReason}<br/><br/>Keeping lateral offset <strong>Δr → 0</strong> reduces effective spin radius <code>r_eff</code> and keeps centripetal G-load survivable long enough to lock latches!`,
+            `${state.peakG.toFixed(2)} G`,
+            `${(state.omegaR * RAD_TO_RPM).toFixed(1)} RPM`,
+            `${state.altKm.toFixed(1)} km`
+          );
+          document.getElementById('btnStartManual').textContent = 'RETRY DOCKING';
+          return;
+        }
+
+        if (state.altKm <= ALT_BURNUP_KM) {
+          state.status = 'failed';
+          state.failReason = `Endurance crossed the ${ALT_BURNUP_KM} km stratospheric breakup deck.`;
+          updatePhaseUI();
+          showOverlay(
+            'ORBITAL DECAY FAILURE // STRATOSPHERIC BREAKUP',
+            'LOSS OF ENDURANCE IN ATMOSPHERE',
+            `Endurance dropped below <strong>${ALT_BURNUP_KM} km</strong> before retro-thrusters could arrest its descent.<br/><br/>Spin up aggressively to 67.5 RPM immediately, close range quickly, and hold <strong>SPACE</strong> for full retro-burn once locked!`,
+            `${state.altKm.toFixed(1)} km`,
+            `${(state.omegaR * RAD_TO_RPM).toFixed(1)} RPM`,
+            `${state.t.toFixed(1)} s`
+          );
+          document.getElementById('btnStartManual').textContent = 'RETRY DOCKING';
+          return;
+        }
+
+        // Decay screen shake & dock flash
+        state.shake = Math.max(0, state.shake - dt * 2.2);
+        state.dockFlash = Math.max(0, state.dockFlash - dt * 1.6);
+
+        // Modulate procedural audio
+        if (audioOn && audioCtx) {
+          if (rcsGain) {
+            rcsGain.gain.setTargetAtTime(anyThrusterFiring ? 0.16 : 0.0, audioCtx.currentTime, 0.04);
+          }
+          if (organFilter) {
+            const urgency = Math.min(1, (state.omegaR * RAD_TO_RPM) / 70 + Math.max(0, (40 - state.altKm) / 35));
+            organFilter.frequency.setTargetAtTime(260 + urgency * 780, audioCtx.currentTime, 0.12);
+          }
+        }
+
+        // Record telemetry history every ~0.1s
+        if (state.history.length === 0 || state.t - state.history[state.history.length - 1].t >= 0.1) {
+          state.history.push({
+            t: state.t,
+            rpmE: state.omegaE * RAD_TO_RPM,
+            rpmR: state.omegaR * RAD_TO_RPM,
+            g: state.pilotG,
+            alt: state.altKm
+          });
+          if (state.history.length > 250) state.history.shift();
+        }
+      }
+
+      // =========================================================================
+      // 5. FIRST-PERSON RANGER-2 COCKPIT & ENDURANCE 3D-PERSPECTIVE RENDERER
+      // =========================================================================
+      const dockCanvas = document.getElementById('dockCanvas');
+      const ctx = dockCanvas.getContext('2d');
+      const stageWrap = document.getElementById('stageWrap');
+      let W = 800, H = 520;
+
+      function resizeAll() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const r = stageWrap.getBoundingClientRect();
+        W = Math.max(120, r.width || 800);
+        H = Math.max(120, r.height || 520);
+        dockCanvas.width = Math.round(W * dpr);
+        dockCanvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        for (const id of ['chartSpin', 'chartG', 'chartAlt']) {
+          const c = document.getElementById(id);
+          const cr = c.getBoundingClientRect();
+          if (cr.width > 0 && cr.height > 0) {
+            c.width = Math.round(cr.width * dpr);
+            c.height = Math.round(cr.height * dpr);
+            c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+        }
+      }
+
+      function drawRoundedRectPath(c, x, y, w, h, r) {
+        const rr = Math.min(r, w * 0.5, h * 0.5);
+        c.beginPath();
+        c.moveTo(x + rr, y);
+        c.arcTo(x + w, y, x + w, y + h, rr);
+        c.arcTo(x + w, y + h, x, y + h, rr);
+        c.arcTo(x, y + h, x, y, rr);
+        c.arcTo(x, y, x + w, y, rr);
+        c.closePath();
+      }
+
+      function renderCockpit() {
+        ctx.clearRect(0, 0, W, H);
+        const cx0 = W * 0.5, cy0 = H * 0.5;
+        const maxDim = Math.max(W, H);
+
+        // Cockpit vibration from thrusters / re-entry / dock impact
+        const atmoIntensity = Math.max(0, Math.min(1, (38 - state.altKm) / 26));
+        const vibAmp = state.shake * 5.5 + atmoIntensity * 2.5 + (state.pilotG > 6.5 ? 1.2 : 0);
+        const sx = (Math.random() - 0.5) * vibAmp;
+        const sy = (Math.random() - 0.5) * vibAmp;
+
+        ctx.save();
+        ctx.translate(cx0 + sx, cy0 + sy);
+
+        // === 1. ROTATING DEEP SPACE & MANN'S PLANET ICE HORIZON (-thetaR!) ===
+        // Because we sit inside Ranger-2, as Ranger spins up to 67.5 RPM,
+        // the background universe & Mann's Planet whip around us while Endurance freezes!
+        ctx.save();
+        ctx.rotate(-state.thetaR);
+
+        // Deep space void
+        ctx.fillStyle = '#02040a';
+        ctx.fillRect(-maxDim, -maxDim, maxDim * 2, maxDim * 2);
+
+        // Stars with angular motion-streak blur proportional to Ranger's spin speed!
+        const streakAng = Math.min(0.32, Math.abs(state.omegaR) * 0.032);
+        for (const st of STARS) {
+          const rPx = st.rad * maxDim * 0.55;
+          ctx.strokeStyle = `rgba(226, 232, 240, ${st.alpha.toFixed(2)})`;
+          ctx.fillStyle = ctx.strokeStyle;
+          if (streakAng > 0.015) {
+            ctx.lineWidth = st.size;
+            ctx.beginPath();
+            ctx.arc(0, 0, rPx, st.ang - streakAng * 0.5, st.ang + streakAng * 0.5);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(Math.cos(st.ang) * rPx, Math.sin(st.ang) * rPx, st.size * 0.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Mann's Planet looming icy curved limb below (expands as altitude drops!)
+        const planetR = maxDim * (0.95 + (ALT_START_KM - state.altKm) * 0.008);
+        const planetY = planetR + H * (0.28 - (ALT_START_KM - state.altKm) * 0.0045);
+        const pGrad = ctx.createRadialGradient(0, planetY, planetR * 0.85, 0, planetY, planetR * 1.06);
+        pGrad.addColorStop(0.0, '#cbd5e1');
+        pGrad.addColorStop(0.84, '#64748b');
+        pGrad.addColorStop(0.95, 'rgba(56, 189, 248, 0.55)');
+        pGrad.addColorStop(1.0, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = pGrad;
+        ctx.beginPath();
+        ctx.arc(0, planetY, planetR * 1.06, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        // === 2. ENDURANCE 12-MODULE RING IN 3D PERSPECTIVE ===
+        const focal = Math.min(W, H) * 0.58;
+        const persp = focal / (state.z + 11.5); // Grows dramatically as z -> 0!
+        const endOffsetX = state.dx * persp * 1.35;
+        const endOffsetY = -state.dy * persp * 1.35;
+        const relTheta = state.thetaE - state.thetaR; // Relative angle seen from cockpit!
+
+        ctx.save();
+        ctx.translate(endOffsetX, endOffsetY);
+        ctx.rotate(relTheta);
+
+        const ringPx = ENDURANCE_RADIUS * persp * 0.34;
+        const innerRingPx = ringPx * 0.82;
+        const hubPx = Math.max(14, ringPx * 0.19);
+
+        // Soft structural outer shadow glow
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.lineWidth = Math.max(2, ringPx * 0.055);
+        ctx.beginPath();
+        ctx.arc(0, 0, ringPx * 0.91, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 4 Primary Radial Spokes connecting central docking shaft to ring
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = Math.max(2, hubPx * 0.18);
+        for (let s = 0; s < 4; s++) {
+          const sa = s * (Math.PI / 2);
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(sa) * hubPx, Math.sin(sa) * hubPx);
+          ctx.lineTo(Math.cos(sa) * innerRingPx, Math.sin(sa) * innerRingPx);
+          ctx.stroke();
+        }
+
+        // 12 Endurance Modules around the ring (Module #5 is BLOWN & SPARKING!)
+        for (let m = 0; m < 12; m++) {
+          const ma = (m / 12) * Math.PI * 2 - Math.PI / 2;
+          ctx.save();
+          ctx.rotate(ma);
+
+          const modW = Math.max(6, ringPx * 0.16);
+          const modH = Math.max(9, ringPx * 0.22);
+
+          if (m === 4) {
+            // BLOWN AIRLOCK #5: jagged torn hull + fiery orange sparks & debris!
+            ctx.fillStyle = '#450a0a';
+            ctx.strokeStyle = '#f43f5e';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(innerRingPx, -modH * 0.45);
+            ctx.lineTo(innerRingPx + modW * 0.65, -modH * 0.15);
+            ctx.lineTo(innerRingPx + modW * 0.35, modH * 0.35);
+            ctx.lineTo(innerRingPx, modH * 0.45);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke();
+
+            // Streaming embers from damaged module
+            for (const sp of SPARKS) {
+              const ph = ((state.t * sp.speed + sp.phase) % 1);
+              const px = innerRingPx + modW * 0.5 + ph * ringPx * 0.55;
+              const py = sp.spread * ringPx * ph * 2.5 - ph * ph * 18;
+              ctx.fillStyle = ph < 0.4 ? `rgba(253, 224, 71, ${(1 - ph).toFixed(2)})` : `rgba(249, 115, 22, ${(1 - ph).toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(px, py, Math.max(1.2, (1 - ph) * 3.2), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else {
+            // Intact white/titanium NASA module pod
+            ctx.fillStyle = m % 3 === 0 ? '#e2e8f0' : '#cbd5e1';
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1.2;
+            drawRoundedRectPath(ctx, innerRingPx, -modH * 0.5, modW, modH, 2.5);
+            ctx.fill(); ctx.stroke();
+
+            // Small amber cabin/navigation light
+            ctx.fillStyle = m === 0 ? '#38bdf8' : 'rgba(245, 166, 35, 0.85)';
+            ctx.fillRect(innerRingPx + modW * 0.28, -2, modW * 0.44, 4);
+          }
+
+          ctx.restore();
+        }
+
+        // === CENTRAL DOCKING COLLAR & PHASE KEYWAY ===
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = state.status === 'retro' || state.status === 'victory' ? '#10b981' : '#f5a623';
+        ctx.lineWidth = Math.max(2, hubPx * 0.12);
+        ctx.beginPath();
+        ctx.arc(0, 0, hubPx, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+
+        // Inner airlock hatch
+        ctx.fillStyle = '#020617';
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.arc(0, 0, hubPx * 0.62, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+
+        // Top 12-o'clock Alignment Keyway Notch (must align with Ranger's top triangle!)
+        ctx.fillStyle = '#f5a623';
+        ctx.shadowColor = '#f5a623';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.moveTo(0, -hubPx * 1.18);
+        ctx.lineTo(-hubPx * 0.24, -hubPx * 0.72);
+        ctx.lineTo(hubPx * 0.24, -hubPx * 0.72);
+        ctx.closePath();
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.restore(); // End Endurance transform
+
+        // === 3. ATMOSPHERIC PLASMA RE-ENTRY GLOW (BELOW 38 KM) ===
+        if (atmoIntensity > 0.02) {
+          const heat = ctx.createRadialGradient(0, 0, Math.min(W, H) * 0.28, 0, 0, Math.max(W, H) * 0.68);
+          heat.addColorStop(0.0, 'rgba(249, 115, 22, 0)');
+          heat.addColorStop(0.75, `rgba(249, 115, 22, ${(atmoIntensity * 0.22).toFixed(3)})`);
+          heat.addColorStop(1.0, `rgba(239, 68, 68, ${(atmoIntensity * 0.45).toFixed(3)})`);
+          ctx.fillStyle = heat;
+          ctx.fillRect(-W * 0.55, -H * 0.55, W * 1.1, H * 1.1);
+        }
+
+        // === 4. RANGER-2 FIXED COCKPIT HUD RETICLE ===
+        const dRpm = Math.abs((state.omegaE - state.omegaR) * RAD_TO_RPM);
+        const dPhaseDeg = Math.abs(normalizeAngle(state.thetaE - state.thetaR) * 180 / Math.PI);
+        const dXY = Math.hypot(state.dx, state.dy);
+        const spinOk = dRpm <= TOL_RPM;
+        const phaseOk = dPhaseDeg <= TOL_PHASE_DEG;
+        const xyOk = dXY <= TOL_XY_M;
+        const allReady = spinOk && phaseOk && xyOk;
+
+        const retR = Math.min(W, H) * 0.19;
+        ctx.strokeStyle = allReady ? 'rgba(16, 185, 129, 0.85)' : 'rgba(56, 189, 248, 0.55)';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        ctx.arc(0, 0, retR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Center Crosshair
+        ctx.strokeStyle = xyOk ? '#10b981' : '#38bdf8';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-22, 0); ctx.lineTo(-7, 0);
+        ctx.moveTo(7, 0); ctx.lineTo(22, 0);
+        ctx.moveTo(0, -22); ctx.lineTo(0, -7);
+        ctx.moveTo(0, 7); ctx.lineTo(0, 22);
+        ctx.stroke();
+
+        // Top Reference Chevron (align Endurance's golden notch here!)
+        ctx.fillStyle = phaseOk ? '#10b981' : '#38bdf8';
+        ctx.beginPath();
+        ctx.moveTo(0, -retR + 2);
+        ctx.lineTo(-6, -retR - 9);
+        ctx.lineTo(6, -retR - 9);
+        ctx.closePath();
+        ctx.fill();
+
+        // Circular Spin-Match Arc Gauge around HUD perimeter
+        const gaugeR = Math.min(W, H) * 0.38;
+        const endFrac = Math.min(1, (state.omegaE * RAD_TO_RPM) / 80);
+        const rngFrac = Math.min(1, Math.max(0, (state.omegaR * RAD_TO_RPM) / 80));
+
+        // Background track
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(0, 0, gaugeR, Math.PI * 0.72, Math.PI * 0.72 + Math.PI * 1.56);
+        ctx.stroke();
+
+        // Ranger RPM filled arc
+        ctx.strokeStyle = spinOk ? '#10b981' : '#38bdf8';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, gaugeR, Math.PI * 0.72, Math.PI * 0.72 + Math.PI * 1.56 * rngFrac);
+        ctx.stroke();
+
+        // Endurance Target RPM bright tick mark
+        const tAng = Math.PI * 0.72 + Math.PI * 1.56 * endFrac;
+        ctx.strokeStyle = '#f5a623';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(tAng) * (gaugeR - 9), Math.sin(tAng) * (gaugeR - 9));
+        ctx.lineTo(Math.cos(tAng) * (gaugeR + 9), Math.sin(tAng) * (gaugeR + 9));
+        ctx.stroke();
+
+        // HUD Corner Numeric Overlays
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = spinOk ? '#10b981' : '#f5a623';
+        ctx.fillText(`SPIN MATCH: ${(state.omegaR * RAD_TO_RPM).toFixed(1)} / ${(state.omegaE * RAD_TO_RPM).toFixed(1)} RPM`, -W * 0.47, -H * 0.43);
+        ctx.fillStyle = state.altKm < 26 ? '#f43f5e' : '#38bdf8';
+        ctx.fillText(`ALTITUDE:   ${state.altKm.toFixed(1)} km (${state.vAltMs >= 0 ? '+' : ''}${state.vAltMs.toFixed(0)} m/s)`, -W * 0.47, -H * 0.43 + 16);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = state.pilotG > 6.5 ? '#f43f5e' : '#e2e8f0';
+        ctx.fillText(`CENTRIPETAL LOAD: ${state.pilotG.toFixed(2)} G`, W * 0.47, -H * 0.43);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(`RANGE Z: ${state.z.toFixed(1)} m  |  v_z: ${state.vz.toFixed(1)} m/s`, W * 0.47, -H * 0.43 + 16);
+
+        // Phase 2 Big Flashing Retro Instruction
+        if (state.status === 'retro') {
+          ctx.textAlign = 'center';
+          ctx.font = '700 13px "Space Grotesk", sans-serif';
+          ctx.fillStyle = '#10b981';
+          ctx.fillText(`COLLAR LOCKED // HOLD RETRO-BURN TO ARREST ${(state.omegaE * RAD_TO_RPM).toFixed(1)} RPM & CLIMB!`, 0, H * 0.43);
+        } else if (allReady && state.status === 'approach') {
+          ctx.textAlign = 'center';
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#10b981';
+          ctx.fillText('ALL INTERLOCKS GREEN // CLOSE RANGE TO DOCK!', 0, H * 0.43);
+        }
+
+        // === 5. COOPER G-LOC TUNNEL VISION & GREY-OUT VIGNETTE ===
+        const blackoutFrac = Math.max(0, Math.min(1, (100 - state.cooperC) / 95));
+        if (blackoutFrac > 0.02) {
+          const innerR = Math.max(12, Math.min(W, H) * (0.58 - blackoutFrac * 0.52));
+          const outerR = Math.max(W, H) * 0.65;
+          const vig = ctx.createRadialGradient(0, 0, innerR, 0, 0, outerR);
+          vig.addColorStop(0.0, `rgba(2, 4, 9, ${(blackoutFrac * 0.25).toFixed(3)})`);
+          vig.addColorStop(0.55, `rgba(2, 4, 9, ${(blackoutFrac * 0.85).toFixed(3)})`);
+          vig.addColorStop(1.0, `rgba(0, 0, 0, ${Math.min(0.98, blackoutFrac * 1.15).toFixed(3)})`);
+          ctx.fillStyle = vig;
+          ctx.fillRect(-W * 0.55, -H * 0.55, W * 1.1, H * 1.1);
+
+          if (state.cooperC < 45) {
+            ctx.textAlign = 'center';
+            ctx.font = '700 12px "JetBrains Mono", monospace';
+            ctx.fillStyle = `rgba(244, 63, 94, ${(0.55 + 0.45 * Math.sin(state.t * 14)).toFixed(2)})`;
+            ctx.fillText('WARNING: PILOT GREY-OUT / IMMINENT G-LOC — CENTER COLLAR!', 0, H * 0.34);
+          }
+        }
+
+        // Docking Lock White-Emerald Flash
+        if (state.dockFlash > 0.01) {
+          ctx.fillStyle = `rgba(16, 185, 129, ${(state.dockFlash * 0.32).toFixed(3)})`;
+          ctx.fillRect(-W * 0.55, -H * 0.55, W * 1.1, H * 1.1);
+        }
+
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // 6. TELEMETRY HUD & REAL-TIME CHARTS
+      // =========================================================================
+      function drawTraceChart(canvasId, series, yMin, yMax, refLines = []) {
+        const c = document.getElementById(canvasId);
+        const cctx = c.getContext('2d');
+        const cw = c.clientWidth || 280, ch = c.clientHeight || 86;
+        cctx.clearRect(0, 0, cw, ch);
+
+        const padL = 4, padR = 4, padT = 6, padB = 6;
+        const pw = cw - padL - padR, ph = ch - padT - padB;
+        const span = (yMax - yMin) || 1;
+
+        for (const rl of refLines) {
+          const ry = padT + ph * (1 - (rl.v - yMin) / span);
+          cctx.setLineDash([3, 3]);
+          cctx.strokeStyle = rl.col;
+          cctx.lineWidth = 1;
+          cctx.beginPath(); cctx.moveTo(padL, ry); cctx.lineTo(padL + pw, ry); cctx.stroke();
+          cctx.setLineDash([]);
+        }
+
+        const hist = state.history;
+        if (hist.length < 2) return;
+        const tMax = hist[hist.length - 1].t;
+        const tMin = Math.max(0, tMax - 25.0);
+        const tSpan = Math.max(5.0, tMax - tMin);
+
+        for (const s of series) {
+          cctx.strokeStyle = s.col;
+          cctx.lineWidth = s.w || 1.8;
+          cctx.beginPath();
+          let started = false;
+          for (const pt of hist) {
+            if (pt.t < tMin) continue;
+            const px = padL + ((pt.t - tMin) / tSpan) * pw;
+            const val = Math.max(yMin, Math.min(yMax, s.get(pt)));
+            const py = padT + ph * (1 - (val - yMin) / span);
+            if (!started) { cctx.moveTo(px, py); started = true; }
+            else cctx.lineTo(px, py);
+          }
+          cctx.stroke();
+        }
+      }
+
+      function updateHUD() {
+        const rpmE = state.omegaE * RAD_TO_RPM;
+        const rpmR = state.omegaR * RAD_TO_RPM;
+        const dRpm = rpmR - rpmE;
+        const dPhaseDeg = normalizeAngle(state.thetaE - state.thetaR) * 180 / Math.PI;
+        const dXY = Math.hypot(state.dx, state.dy);
+
+        document.getElementById('missionTimer').textContent = `T+${state.t.toFixed(1).padStart(4, '0')} s`;
+
+        // Interlock Cards
+        const spinOk = Math.abs(dRpm) <= TOL_RPM;
+        const phaseOk = Math.abs(dPhaseDeg) <= TOL_PHASE_DEG;
+        const xyOk = dXY <= TOL_XY_M;
+        const zOk = state.z <= 1.2 && Math.abs(state.vz) <= TOL_VZ;
+
+        const setLock = (id, ok, near, txt) => {
+          const el = document.getElementById(id);
+          el.className = `lock-cell ${ok ? 'ok' : (near ? 'warn' : '')}`;
+          el.querySelector('.v').textContent = txt;
+        };
+        setLock('lockSpin', spinOk, Math.abs(dRpm) < 8, `${dRpm >= 0 ? '+' : ''}${dRpm.toFixed(1)} RPM`);
+        setLock('lockPhase', phaseOk, Math.abs(dPhaseDeg) < 35, `${dPhaseDeg >= 0 ? '+' : ''}${dPhaseDeg.toFixed(0)}°`);
+        setLock('lockXY', xyOk, dXY < 2.2, `${dXY.toFixed(2)} m`);
+        setLock('lockZ', state.status === 'retro' || zOk, state.z < 10, state.status === 'retro' ? 'LOCKED' : `${state.z.toFixed(1)} m (${state.vz.toFixed(1)})`);
+
+        const cnt = (spinOk ? 1 : 0) + (phaseOk ? 1 : 0) + (xyOk ? 1 : 0) + ((state.status === 'retro' || zOk) ? 1 : 0);
+        document.getElementById('interlockCount').textContent = state.status === 'retro' ? '4 / 4 LOCKED' : `${cnt} / 4 LOCKED`;
+
+        // Biometric & Altitude Meters
+        const cEl = document.getElementById('barCooperC');
+        cEl.style.width = `${state.cooperC.toFixed(1)}%`;
+        cEl.style.background = state.cooperC > 60 ? '#10b981' : (state.cooperC > 30 ? '#f5a623' : '#f43f5e');
+        document.getElementById('valCooperC').textContent =
+          `${state.cooperC.toFixed(0)}% (${state.cooperC > 60 ? 'ALERT' : (state.cooperC > 25 ? 'GREY-OUT' : 'G-LOC!')})`;
+
+        const bEl = document.getElementById('barBrandC');
+        bEl.style.width = `${state.brandC.toFixed(1)}%`;
+        bEl.style.background = state.brandC > 45 ? '#38bdf8' : (state.brandC > 5 ? '#f5a623' : '#f43f5e');
+        document.getElementById('valBrandC').textContent =
+          state.brandC <= 1 ? '0% (PASSED OUT)' : `${state.brandC.toFixed(0)}% (${state.brandC > 45 ? 'ALERT' : 'FADING'})`;
+
+        const altPct = Math.max(0, Math.min(100, ((state.altKm - ALT_BURNUP_KM) / (ALT_START_KM - ALT_BURNUP_KM)) * 100));
+        const aEl = document.getElementById('barAlt');
+        aEl.style.width = `${altPct.toFixed(1)}%`;
+        aEl.style.background = state.altKm > 32 ? '#38bdf8' : (state.altKm > 20 ? '#f5a623' : '#f43f5e');
+        document.getElementById('valAltBar').textContent =
+          `${state.altKm.toFixed(1)} km (${state.altKm > 32 ? 'ORBITAL' : (state.altKm > 20 ? 'STRATOSPHERE' : 'CRITICAL!')})`;
+
+        document.getElementById('barFuel').style.width = `${state.fuel.toFixed(1)}%`;
+        document.getElementById('valFuelBar').textContent = `${state.fuel.toFixed(0)}%`;
+
+        const gTag = document.getElementById('gZoneTag');
+        if (state.pilotG > 7.5) { gTag.textContent = `${state.pilotG.toFixed(1)} G BLACKOUT ZONE`; gTag.style.color = '#f43f5e'; }
+        else if (state.pilotG > 5.0) { gTag.textContent = `${state.pilotG.toFixed(1)} G GREY-OUT`; gTag.style.color = '#f5a623'; }
+        else { gTag.textContent = `${state.pilotG.toFixed(1)} G NOMINAL`; gTag.style.color = '#10b981'; }
+
+        // Digital Rotational Kinematics
+        document.getElementById('tEndRpm').textContent = `${rpmE.toFixed(2)} RPM`;
+        document.getElementById('tEndOmega').textContent = `${state.omegaE.toFixed(2)} rad/s`;
+        document.getElementById('tRngRpm').textContent = `${rpmR.toFixed(2)} RPM`;
+        document.getElementById('tRngOmega').textContent = `${state.omegaR.toFixed(2)} rad/s`;
+
+        const gCell = document.getElementById('tPilotG');
+        gCell.textContent = `${state.pilotG.toFixed(2)} G`;
+        gCell.style.color = state.pilotG > 7.2 ? '#f43f5e' : (state.pilotG > 5.0 ? '#f5a623' : '#10b981');
+        document.getElementById('tReff').textContent = `r_eff = ${state.reEff.toFixed(2)} m`;
+
+        const rimG = (state.omegaE * state.omegaE * ENDURANCE_RADIUS) / G0;
+        document.getElementById('tRimG').textContent = `${rimG.toFixed(1)} G`;
+
+        document.getElementById('tSinkRate').textContent = `${state.vAltMs >= 0 ? '+' : ''}${state.vAltMs.toFixed(0)} m/s`;
+        const rhoAtm = 1.25 * Math.exp(-Math.max(0, state.altKm) / 9.2);
+        const qKpa = 0.5 * rhoAtm * state.vAltMs * state.vAltMs * 0.001;
+        document.getElementById('tDynPress').textContent = `q = ${qKpa.toFixed(2)} kPa`;
+
+        const sysL = I_ENDURANCE * state.omegaE + I_RANGER * state.omegaR;
+        document.getElementById('tAngMom').textContent = sysL.toExponential(2);
+
+        // Live Traces
+        drawTraceChart('chartSpin', [
+          { get: p => p.rpmE, col: '#f5a623', w: 1.5 },
+          { get: p => p.rpmR, col: '#38bdf8', w: 2.1 }
+        ], 0, 82, [{ v: 67.5, col: 'rgba(245,166,35,0.4)' }]);
+
+        drawTraceChart('chartG', [
+          { get: p => p.g, col: '#10b981', w: 2.0 }
+        ], 0, 12, [
+          { v: 6.5, col: 'rgba(245,166,35,0.5)' },
+          { v: 8.5, col: 'rgba(244,63,94,0.65)' }
+        ]);
+
+        drawTraceChart('chartAlt', [
+          { get: p => p.alt, col: '#38bdf8', w: 2.0 }
+        ], 0, 75, [{ v: ALT_BURNUP_KM, col: 'rgba(244,63,94,0.7)' }]);
+      }
+
+      // =========================================================================
+      // 7. INPUT BINDINGS (KEYBOARD + POINTER/TOUCH HOLD BUTTONS)
+      // =========================================================================
+      const keyMap = {
+        KeyE: 'cw', ArrowRight: 'cw',
+        KeyQ: 'ccw', ArrowLeft: 'ccw',
+        KeyW: 'up', KeyI: 'up',
+        KeyS: 'down', KeyK: 'down',
+        KeyA: 'left', KeyJ: 'left',
+        KeyD: 'right', KeyL: 'right',
+        Space: 'fwd', ArrowUp: 'fwd',
+        KeyX: 'back', ArrowDown: 'back'
+      };
+
+      const btnByCtrl = {
+        cw: 'btnSpinCW', ccw: 'btnSpinCCW',
+        up: 'btnUp', down: 'btnDown', left: 'btnLeft', right: 'btnRight',
+        fwd: 'btnFwd', back: 'btnBack'
+      };
+
+      function setControl(name, active) {
+        if (state.assistMode === 'tars') return;
+        ctrl[name] = active;
+        const id = btnByCtrl[name];
+        if (id) document.getElementById(id).classList.toggle('firing', active);
+      }
+
+      window.addEventListener('keydown', (e) => {
+        const c = keyMap[e.code];
+        if (c) {
+          e.preventDefault();
+          setControl(c, true);
+        }
+      });
+      window.addEventListener('keyup', (e) => {
+        const c = keyMap[e.code];
+        if (c) {
+          e.preventDefault();
+          setControl(c, false);
+        }
+      });
+
+      document.querySelectorAll('[data-ctrl]').forEach(btn => {
+        const name = btn.dataset.ctrl;
+        const start = (e) => { e.preventDefault(); setControl(name, true); };
+        const stop = () => { setControl(name, false); };
+        btn.addEventListener('pointerdown', start);
+        btn.addEventListener('pointerup', stop);
+        btn.addEventListener('pointerleave', stop);
+        btn.addEventListener('pointercancel', stop);
+      });
+
+      document.querySelectorAll('[data-assist]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.assistMode = btn.dataset.assist;
+          document.querySelectorAll('[data-assist]').forEach(b => b.classList.toggle('active', b === btn));
+          Object.keys(ctrl).forEach(k => { ctrl[k] = false; });
+          updatePhaseUI();
+        });
+      });
+
+      document.getElementById('btnStartManual').addEventListener('click', () => {
+        const mode = state.assistMode === 'tars' ? 'assisted' : state.assistMode;
+        resetMission(mode);
+      });
+      document.getElementById('btnStartTars').addEventListener('click', () => {
+        resetMission('tars');
+      });
+      document.getElementById('btnRestart').addEventListener('click', () => {
+        resetMission(state.assistMode);
+      });
+      document.getElementById('btnAudio').addEventListener('click', toggleAudio);
+
+      // =========================================================================
+      // 8. MAIN LOOP
+      // =========================================================================
+      function loop(now) {
+        const dt = Math.min(0.04, Math.max(0.001, (now - state.lastMs) / 1000));
+        state.lastMs = now;
+
+        if (state.status === 'ready') {
+          // Preview Endurance spinning furiously behind the briefing modal
+          state.thetaE += state.omegaE * dt;
+        } else {
+          stepPhysics(dt);
+        }
+
+        renderCockpit();
+        updateHUD();
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', resizeAll);
+
+      let started = false;
+      function initApp() {
+        if (started) return;
+        started = true;
+        resizeAll();
+        resetMission(null);
+        state.lastMs = performance.now();
+        requestAnimationFrame(loop);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+      window.addEventListener('load', resizeAll);
+    })();
+  </script>
+</body>
+</html>
